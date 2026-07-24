@@ -1,0 +1,165 @@
+---
+import Base from '../../layouts/Base.astro';
+import { CARTAS, NIVELES, ESPECIALIDADES, TIPOS, slug } from '../../data/cartas.js';
+
+export function getStaticPaths() {
+  return CARTAS.map((c, i) => ({
+    params: { id: slug(c) },
+    props: {
+      carta: c,
+      prev: CARTAS[(i - 1 + CARTAS.length) % CARTAS.length],
+      next: CARTAS[(i + 1) % CARTAS.length],
+    },
+  }));
+}
+
+const { carta: c, prev, next } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const img = (name) => `${base}cartas/${name}`;
+const href = (x) => `${base}carta/${slug(x)}`;
+
+const esp = ESPECIALIDADES[c.especialidad];
+const niv = NIVELES[c.nivel];
+const accent = esp ? esp.color : TIPOS[c.tipo].color;
+
+const ataques = [
+  { icon: '○', name: c.ataque_o, power: c.poder_o, cls: 'circle' },
+  { icon: '△', name: c.ataque_t, power: c.poder_t, cls: 'triangle' },
+  { icon: '✗', name: c.ataque_x, power: c.poder_x, cls: 'cross' },
+].filter((a) => a.name);
+---
+<Base title={`${c.nombre} — Digital Card Battle`} description={c.efecto || `Carta ${c.tipo} de Digimon Digital Card Battle`}>
+  <div class="topnav">
+    <a href={base}>← Todas las cartas</a>
+    <div class="pager">
+      <a href={href(prev)} title={prev.nombre}>#{slug(prev)}</a>
+      <a href={href(next)} title={next.nombre}>#{slug(next)}</a>
+    </div>
+  </div>
+
+  <article class="detail" style={`--c:${accent}`}>
+    <div class="art">
+      <div class="art-frame">
+        <img src={img(c.imagen)} alt={c.nombre} width="256" height="256" />
+      </div>
+      <span class="cardno">CARTA #{slug(c)}</span>
+    </div>
+
+    <div class="info">
+      <div class="badges">
+        <span class="badge type">{c.tipo}</span>
+        {esp && <span class="badge">{esp.emoji} {esp.label}</span>}
+        {niv && <span class="badge lvl" style={`--l:${niv.color}`}>{niv.label}</span>}
+      </div>
+      <h1>{c.nombre}</h1>
+
+      {c.tipo === 'Digimon' && (
+        <div class="statblock">
+          <div class="stat"><span>HP</span><b>{c.hp}</b></div>
+          <div class="stat"><span>DP · costo</span><b>{c.dp}</b></div>
+          <div class="stat"><span>+P · aporte</span><b>{c.pp}</b></div>
+        </div>
+      )}
+
+      {ataques.length > 0 && (
+        <section class="attacks">
+          <h2>Ataques</h2>
+          {ataques.map((a) => (
+            <div class={`attack ${a.cls}`}>
+              <span class="ic">{a.icon}</span>
+              <span class="an">{a.name}</span>
+              <span class="ap">{a.power > 0 ? a.power : 'Efecto'}</span>
+            </div>
+          ))}
+        </section>
+      )}
+
+      {c.efecto && (
+        <section class="effect">
+          <h2>{c.tipo === 'Digimon' ? 'Efecto de soporte' : 'Efecto'}</h2>
+          <p>{c.efecto}</p>
+        </section>
+      )}
+    </div>
+  </article>
+</Base>
+
+<style>
+  .topnav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 0; font-size: 14px;
+  }
+  .topnav a { color: var(--muted); }
+  .topnav a:hover { color: var(--accent); }
+  .pager { display: flex; gap: 8px; }
+  .pager a {
+    border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px;
+    font-family: 'Orbitron', sans-serif; font-size: 12px;
+  }
+
+  .detail {
+    display: grid; grid-template-columns: minmax(0, 320px) 1fr; gap: 36px;
+    align-items: start;
+  }
+  @media (max-width: 720px) { .detail { grid-template-columns: 1fr; gap: 22px; } }
+
+  .art { position: sticky; top: 90px; text-align: center; }
+  @media (max-width: 720px) { .art { position: static; } }
+  .art-frame {
+    border-radius: 20px; padding: 28px;
+    background:
+      radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--c) 32%, transparent), transparent 70%),
+      linear-gradient(180deg, #10162a, #0a0e1a);
+    border: 1px solid var(--line);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 40%, transparent),
+                0 20px 50px rgba(0,0,0,.5);
+  }
+  .art-frame img { width: 100%; height: auto; max-width: 256px; filter: drop-shadow(0 6px 16px rgba(0,0,0,.6)); }
+  .cardno {
+    display: inline-block; margin-top: 14px;
+    font-family: 'Orbitron', sans-serif; font-size: 13px; letter-spacing: 2px;
+    color: var(--muted);
+  }
+
+  .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .badge {
+    font-size: 12px; color: var(--muted);
+    border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px;
+  }
+  .badge.type { color: #0a0e1a; background: var(--c); font-weight: 700; border-color: var(--c); }
+  .badge.lvl { color: #0a0e1a; background: var(--l); font-weight: 700; border-color: var(--l); }
+  .info h1 { font-family: 'Orbitron', sans-serif; font-size: clamp(28px, 5vw, 42px); margin: 0 0 20px; }
+
+  .statblock {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 26px;
+  }
+  .stat {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px; text-align: center;
+  }
+  .stat span { display: block; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+  .stat b { font-family: 'Orbitron', sans-serif; font-size: 24px; color: var(--c); }
+
+  h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); margin: 0 0 12px; }
+  .attacks { margin-bottom: 26px; }
+  .attack {
+    display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 12px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 16px; margin-bottom: 8px;
+  }
+  .attack .ic {
+    width: 30px; height: 30px; display: grid; place-items: center;
+    border-radius: 8px; font-size: 16px; font-weight: 700; color: #0a0e1a;
+  }
+  .attack.circle .ic { background: #4dd0ff; }
+  .attack.triangle .ic { background: #ffcf4a; }
+  .attack.cross .ic { background: #ff6b6b; }
+  .attack .an { font-size: 15px; font-weight: 600; }
+  .attack .ap { font-family: 'Orbitron', sans-serif; font-size: 16px; color: var(--text); }
+
+  .effect p {
+    background: var(--panel); border: 1px solid var(--line);
+    border-left: 3px solid var(--c); border-radius: 10px;
+    padding: 16px 18px; margin: 0; line-height: 1.6; font-size: 15px;
+  }
+</style>

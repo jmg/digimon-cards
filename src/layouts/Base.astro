@@ -1,0 +1,94 @@
+---
+const { title, description } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🃏</text></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Orbitron:wght@600;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href={base}>
+        <span class="brand-mark">🃏</span>
+        <span>
+          <strong>Digital Card Battle</strong>
+          <em>Base de datos de cartas · PS1</em>
+        </span>
+      </a>
+      <a class="src" href={base}>301 cartas</a>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <p>
+        Datos e imágenes extraídos de <em>Digimon: Digital Card Battle</em> (Bandai, 2000)
+        directamente de la base de datos interna del juego. Proyecto no oficial, solo con fines
+        de archivo y estudio. Digimon © Bandai.
+      </p>
+    </footer>
+    <style is:global>
+      :root {
+        --bg: #0a0e1a;
+        --bg-soft: #121829;
+        --panel: #1a2138;
+        --panel-2: #232c48;
+        --line: #2e3a5c;
+        --text: #e8ecf7;
+        --muted: #97a3c4;
+        --accent: #4dd0ff;
+        --accent-2: #ffcf4a;
+        font-family: 'Chakra Petch', system-ui, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(1200px 600px at 80% -10%, #1b2648 0, transparent 60%),
+          radial-gradient(1000px 500px at -10% 10%, #191f3a 0, transparent 55%),
+          var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      a { color: inherit; text-decoration: none; }
+      main { flex: 1; width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 20px 64px; }
+
+      .site-header {
+        position: sticky; top: 0; z-index: 20;
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 16px; padding: 14px 20px;
+        background: rgba(10, 14, 26, 0.82);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .brand { display: flex; align-items: center; gap: 12px; }
+      .brand-mark { font-size: 28px; filter: drop-shadow(0 0 8px rgba(77,208,255,.5)); }
+      .brand strong { font-family: 'Orbitron', sans-serif; letter-spacing: .5px; display: block; font-size: 17px; }
+      .brand em { color: var(--muted); font-style: normal; font-size: 12px; }
+      .src {
+        font-size: 13px; color: var(--accent);
+        border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px;
+        background: var(--panel);
+      }
+      .site-footer {
+        border-top: 1px solid var(--line);
+        padding: 24px 20px; text-align: center;
+      }
+      .site-footer p { max-width: 720px; margin: 0 auto; color: var(--muted); font-size: 12.5px; line-height: 1.6; }
+
+      img { image-rendering: pixelated; }
+    </style>
+  </body>
+</html>

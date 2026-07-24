@@ -1,0 +1,4 @@
+# deploycloud build/deploy config for the Digimon card database site.
+# Static Astro build served by serve.mjs (binds $PORT).
+port = 3000
+healthPath = "/"
