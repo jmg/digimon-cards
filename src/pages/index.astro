@@ -1,57 +1,57 @@
 ---
 import Base from '../layouts/Base.astro';
-import { CARTAS, NIVELES, ESPECIALIDADES, TIPOS, slug } from '../data/cartas.js';
+import { CARTAS, NIVELES, ESPECIALIDADES, TIPOS, slug, catLabel } from '../data/cartas.js';
 
 const base = import.meta.env.BASE_URL;
 const img = (name) => `${base}cartas/${name}`;
-const href = (c) => `${base}carta/${slug(c)}`;
+const L = 'en'; // idioma por defecto del render en servidor; el cliente lo cambia
 
 const nDig = CARTAS.filter((c) => c.tipo === 'Digimon').length;
 const nOpt = CARTAS.filter((c) => c.tipo === 'Opción').length;
 const nDgv = CARTAS.filter((c) => c.tipo === 'Digivolución').length;
 
-// Datos que el cliente usa para el modal y el deck builder.
+// Colores/emoji para el modal y el deck en el cliente (sin labels: usa i18n).
 const clientCards = CARTAS.map((c) => ({ ...c, s: slug(c) }));
 const meta = { NIVELES, ESPECIALIDADES, TIPOS, base };
 ---
 <Base
-  title="Digimon Digital Card Battle — Las 301 cartas"
-  description="Base de datos completa de las 301 cartas de Digimon: Digital Card Battle (PS1), con buscador, vista ampliada y armador de mazos."
+  title="Digimon Digital Card Battle — All 301 cards"
+  description="Complete database of all 301 cards from Digimon: Digital Card Battle (PS1), with search, large card view and a deck builder."
 >
   <section class="hero">
-    <h1>Las <span>301 cartas</span> de Digital Card Battle</h1>
-    <p>
-      Arte, estadísticas y efectos extraídos directamente de la base de datos interna del
-      juego de PlayStation. Buscá, filtrá, mirá cada carta en grande y armá tu mazo de 30.
+    <h1 data-i18n-html="hero.h1">The <span>301 cards</span> of Digital Card Battle</h1>
+    <p data-i18n="hero.p">
+      Art, stats and effects extracted straight from the PlayStation game's internal database.
+      Search, filter, view any card large, and build your 30-card deck.
     </p>
     <div class="counts">
-      <span><b>{nDig}</b> Digimon</span>
-      <span><b>{nOpt}</b> Opción</span>
-      <span><b>{nDgv}</b> Digivolución</span>
+      <span><b>{nDig}</b> <span data-cat="tipo" data-key="Digimon">Digimon</span></span>
+      <span><b>{nOpt}</b> <span data-cat="tipo" data-key="Opción">Option</span></span>
+      <span><b>{nDgv}</b> <span data-cat="tipo" data-key="Digivolución">Digivolve</span></span>
     </div>
   </section>
 
   <div class="controls">
-    <input id="q" type="search" placeholder="Buscar carta o ataque…" autocomplete="off" />
+    <input id="q" type="search" data-i18n-ph="q.placeholder" placeholder="Search card or attack…" autocomplete="off" />
     <div class="filter-groups">
       <div class="fgroup" data-facet="tipo">
-        <button class="chip active" data-val="">Todos</button>
+        <button class="chip active" data-val="" data-i18n="chip.all">All</button>
         {Object.keys(TIPOS).map((t) => (
-          <button class="chip" data-val={t} style={`--c:${TIPOS[t].color}`}>{t}</button>
+          <button class="chip" data-val={t} data-cat="tipo" data-key={t} style={`--c:${TIPOS[t].color}`}>{catLabel(TIPOS[t], L)}</button>
         ))}
       </div>
       <div class="fgroup" data-facet="nivel">
         {Object.entries(NIVELES).map(([k, v]) => (
-          <button class="chip" data-val={k} style={`--c:${v.color}`}>{v.label}</button>
+          <button class="chip" data-val={k} data-cat="niv" data-key={k} style={`--c:${v.color}`}>{catLabel(v, L)}</button>
         ))}
       </div>
       <div class="fgroup" data-facet="especialidad">
         {Object.entries(ESPECIALIDADES).map(([k, v]) => (
-          <button class="chip" data-val={k} style={`--c:${v.color}`}>{v.emoji} {v.label}</button>
+          <button class="chip" data-val={k} data-cat="esp" data-key={k} style={`--c:${v.color}`}>{v.emoji} {catLabel(v, L)}</button>
         ))}
       </div>
     </div>
-    <p class="result-count"><span id="shown">{CARTAS.length}</span> de {CARTAS.length} cartas</p>
+    <p class="result-count" id="result-count">301 of 301 cards</p>
   </div>
 
   <ul class="grid" id="grid">
@@ -68,7 +68,7 @@ const meta = { NIVELES, ESPECIALIDADES, TIPOS, base };
           data-especialidad={c.especialidad || ''}
           style={`--c:${esp ? esp.color : TIPOS[c.tipo].color}`}
         >
-          <button class="quick" data-open={c.id} title={`Ver ${c.nombre} en grande`}>
+          <button class="quick" data-open={c.id} title={c.nombre}>
             <div class="thumb">
               <img src={img(c.imagen)} alt={c.nombre} width="128" height="128" loading="lazy" />
               <span class="id">#{slug(c)}</span>
@@ -77,8 +77,8 @@ const meta = { NIVELES, ESPECIALIDADES, TIPOS, base };
             <div class="meta">
               <h3>{c.nombre}</h3>
               <div class="tags">
-                {esp && <span class="tag">{esp.emoji} {esp.label}</span>}
-                <span class="tag type">{c.tipo}</span>
+                {esp && <span class="tag" data-cat="esp" data-key={c.especialidad}>{esp.emoji} {catLabel(esp, L)}</span>}
+                <span class="tag type" data-cat="tipo" data-key={c.tipo}>{catLabel(TIPOS[c.tipo], L)}</span>
               </div>
               {c.tipo === 'Digimon' && (
                 <div class="stats">
@@ -88,42 +88,42 @@ const meta = { NIVELES, ESPECIALIDADES, TIPOS, base };
               )}
             </div>
           </button>
-          <button class="add-deck" data-add={c.id} title="Agregar al mazo">＋</button>
+          <button class="add-deck" data-add={c.id} title="+ deck">＋</button>
         </li>
       );
     })}
   </ul>
 
-  <p class="empty" id="empty" hidden>Ninguna carta coincide con esos filtros.</p>
+  <p class="empty" id="empty" data-i18n="empty" hidden>No cards match those filters.</p>
 
   <!-- Modal de vista ampliada -->
   <div class="modal-backdrop" id="modal" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-name">
-      <button class="modal-close" id="m-close" aria-label="Cerrar">✕</button>
-      <button class="modal-nav prev" id="m-prev" aria-label="Anterior">‹</button>
-      <button class="modal-nav next" id="m-next" aria-label="Siguiente">›</button>
+      <button class="modal-close" id="m-close" aria-label="Close">✕</button>
+      <button class="modal-nav prev" id="m-prev" aria-label="Previous">‹</button>
+      <button class="modal-nav next" id="m-next" aria-label="Next">›</button>
       <div class="modal-body" id="m-body"><!-- render dinámico --></div>
     </div>
   </div>
 
   <!-- Deck builder -->
-  <button class="deck-fab" id="deck-fab" aria-label="Abrir mazo">
-    🃏 <span>Mazo</span> <b id="deck-count">0</b>
+  <button class="deck-fab" id="deck-fab" aria-label="Deck">
+    🃏 <span data-i18n="deck.fab">Deck</span> <b id="deck-count">0</b>
   </button>
 
   <aside class="deck-drawer" id="deck-drawer" hidden>
     <header>
-      <h2>Tu mazo <b><span id="deck-total">0</span>/30</b></h2>
-      <button id="deck-hide" aria-label="Cerrar mazo">✕</button>
+      <h2><span data-i18n="deck.title">Your deck</span> <b><span id="deck-total">0</span>/30</b></h2>
+      <button id="deck-hide" aria-label="Close">✕</button>
     </header>
     <div class="deck-bar"><div id="deck-fill"></div></div>
-    <p class="deck-hint" id="deck-hint">Un mazo de Digital Card Battle son 30 cartas. Tocá ＋ en cualquier carta.</p>
+    <p class="deck-hint" data-i18n="deck.hint">A Digital Card Battle deck is 30 cards. Tap ＋ on any card.</p>
     <div class="deck-dist" id="deck-dist"></div>
     <ul class="deck-list" id="deck-list"></ul>
     <div class="deck-actions">
-      <button id="deck-copy">Copiar lista</button>
-      <button id="deck-share">Compartir enlace</button>
-      <button id="deck-clear" class="danger">Vaciar</button>
+      <button id="deck-copy" data-i18n="deck.copy">Copy list</button>
+      <button id="deck-share" data-i18n="deck.share">Share link</button>
+      <button id="deck-clear" class="danger" data-i18n="deck.clear">Clear</button>
     </div>
   </aside>
 
@@ -132,17 +132,20 @@ const meta = { NIVELES, ESPECIALIDADES, TIPOS, base };
 </Base>
 
 <script>
+  import { currentLang, t, catText } from '../i18n-client.js';
+
   const CARDS = JSON.parse(document.getElementById('cards-data').textContent);
   const META = JSON.parse(document.getElementById('meta-data').textContent);
   const byId = new Map(CARDS.map((c) => [c.id, c]));
   const base = META.base;
   const imgUrl = (name) => `${base}cartas/${name}`;
+  const colorOf = (c) => (META.ESPECIALIDADES[c.especialidad]?.color) || META.TIPOS[c.tipo].color;
 
   /* ---------- Filtros + búsqueda ---------- */
   const grid = document.getElementById('grid');
   const cards = [...grid.querySelectorAll('.card')];
   const q = document.getElementById('q');
-  const shown = document.getElementById('shown');
+  const resultCount = document.getElementById('result-count');
   const empty = document.getElementById('empty');
   const facets = { tipo: '', nivel: '', especialidad: '' };
   let visibleIds = CARDS.map((c) => c.id);
@@ -175,7 +178,7 @@ const meta = { NIVELES, ESPECIALIDADES, TIPOS, base };
       card.hidden = !ok;
       if (ok) { count++; visibleIds.push(Number(card.dataset.id)); }
     }
-    shown.textContent = count;
+    resultCount.textContent = t('results', { n: count, total: CARDS.length });
     empty.hidden = count > 0;
   }
 
@@ -185,13 +188,12 @@ const meta = { NIVELES, ESPECIALIDADES, TIPOS, base };
   let modalId = null;
 
   function cardDetailHTML(c) {
-    const esp = META.ESPECIALIDADES[c.especialidad];
-    const niv = META.NIVELES[c.nivel];
-    const accent = esp ? esp.color : META.TIPOS[c.tipo].color;
+    const accent = colorOf(c);
+    const nivColor = META.NIVELES[c.nivel]?.color;
     const badges = [
-      `<span class="badge type" style="--c:${accent}">${c.tipo}</span>`,
-      esp ? `<span class="badge">${esp.emoji} ${esp.label}</span>` : '',
-      niv ? `<span class="badge lvl" style="--l:${niv.color}">${niv.label}</span>` : '',
+      `<span class="badge type" style="--c:${accent}">${catText('tipo', c.tipo)}</span>`,
+      META.ESPECIALIDADES[c.especialidad] ? `<span class="badge">${catText('esp', c.especialidad)}</span>` : '',
+      nivColor ? `<span class="badge lvl" style="--l:${nivColor}">${catText('niv', c.nivel)}</span>` : '',
     ].join('');
     const attacks = [
       { icon: '○', name: c.ataque_o, power: c.poder_o, cls: 'circle' },
@@ -200,27 +202,27 @@ const meta = { NIVELES, ESPECIALIDADES, TIPOS, base };
     ].filter((a) => a.name);
     const stats = c.tipo === 'Digimon'
       ? `<div class="statblock">
-           <div class="stat"><span>HP</span><b style="color:${accent}">${c.hp}</b></div>
-           <div class="stat"><span>DP · costo</span><b style="color:${accent}">${c.dp}</b></div>
-           <div class="stat"><span>+P · aporte</span><b style="color:${accent}">${c.pp}</b></div>
+           <div class="stat"><span>${t('stat.hp')}</span><b style="color:${accent}">${c.hp}</b></div>
+           <div class="stat"><span>${t('stat.dp')}</span><b style="color:${accent}">${c.dp}</b></div>
+           <div class="stat"><span>${t('stat.pp')}</span><b style="color:${accent}">${c.pp}</b></div>
          </div>` : '';
-    const atkHTML = attacks.length ? `<section class="attacks"><h4>Ataques</h4>${attacks.map((a) =>
-      `<div class="attack ${a.cls}"><span class="ic">${a.icon}</span><span class="an">${a.name}</span><span class="ap">${a.power > 0 ? a.power : 'Efecto'}</span></div>`
+    const atkHTML = attacks.length ? `<section class="attacks"><h4>${t('modal.attacks')}</h4>${attacks.map((a) =>
+      `<div class="attack ${a.cls}"><span class="ic">${a.icon}</span><span class="an">${a.name}</span><span class="ap">${a.power > 0 ? a.power : t('attack.effect')}</span></div>`
     ).join('')}</section>` : '';
-    const effHTML = c.efecto ? `<section class="effect"><h4>${c.tipo === 'Digimon' ? 'Efecto de soporte' : 'Efecto'}</h4><p style="border-left-color:${accent}">${c.efecto}</p></section>` : '';
+    const effHTML = c.efecto ? `<section class="effect"><h4>${c.tipo === 'Digimon' ? t('effect.support') : t('effect.plain')}</h4><p style="border-left-color:${accent}">${c.efecto}</p></section>` : '';
     const inDeck = deck[c.id] || 0;
     return `
       <div class="m-art" style="--c:${accent}">
         <img src="${imgUrl(c.imagen)}" alt="${c.nombre}" width="256" height="256" />
-        <span class="cardno">CARTA #${c.s}</span>
+        <span class="cardno">${t('modal.card')}${c.s}</span>
       </div>
       <div class="m-info">
         <div class="badges">${badges}</div>
         <h3 id="m-name">${c.nombre}</h3>
         ${stats}${atkHTML}${effHTML}
         <div class="m-cta">
-          <button class="deck-add-lg" data-add="${c.id}">＋ Agregar al mazo${inDeck ? ` (${inDeck})` : ''}</button>
-          <a class="page-link" href="${base}carta/${c.s}">Página completa →</a>
+          <button class="deck-add-lg" data-add="${c.id}">${t('modal.addDeck')}${inDeck ? ` (${inDeck})` : ''}</button>
+          <a class="page-link" href="${base}carta/${c.s}">${t('modal.fullPage')}</a>
         </div>
       </div>`;
   }
@@ -296,13 +298,13 @@ const meta = { NIVELES, ESPECIALIDADES, TIPOS, base };
       return JSON.parse(localStorage.getItem(DECK_KEY) || '{}');
     } catch { return {}; }
   }
-  function saveDeck() { localStorage.setItem(DECK_KEY, JSON.stringify(deck)); }
+  function saveDeck() { try { localStorage.setItem(DECK_KEY, JSON.stringify(deck)); } catch {} }
   function deckTotal() { return Object.values(deck).reduce((a, b) => a + b, 0); }
 
   function addToDeck(id) {
     if (!byId.has(id)) return;
-    if (deckTotal() >= DECK_TARGET) { pulse('El mazo ya tiene 30 cartas'); return; }
-    if ((deck[id] || 0) >= MAX_COPIES) { pulse(`Máximo ${MAX_COPIES} copias por carta`); return; }
+    if (deckTotal() >= DECK_TARGET) { pulse(t('deck.full')); return; }
+    if ((deck[id] || 0) >= MAX_COPIES) { pulse(t('deck.maxCopies', { n: MAX_COPIES })); return; }
     deck[id] = (deck[id] || 0) + 1;
     saveDeck(); renderDeck();
   }
@@ -312,6 +314,12 @@ const meta = { NIVELES, ESPECIALIDADES, TIPOS, base };
     saveDeck(); renderDeck();
   }
 
+  function distLabel(key) {
+    if (META.ESPECIALIDADES[key]) return catText('esp', key);
+    if (META.TIPOS[key]) return catText('tipo', key);
+    return key;
+  }
+
   function renderDeck() {
     const total = deckTotal();
     document.getElementById('deck-count').textContent = total;
@@ -319,7 +327,6 @@ const meta = { NIVELES, ESPECIALIDADES, TIPOS, base };
     document.getElementById('deck-fill').style.width = `${Math.min(100, (total / DECK_TARGET) * 100)}%`;
     fab.classList.toggle('has', total > 0);
 
-    // distribución por especialidad
     const dist = {};
     for (const [id, n] of Object.entries(deck)) {
       const c = byId.get(Number(id));
@@ -327,27 +334,23 @@ const meta = { NIVELES, ESPECIALIDADES, TIPOS, base };
       dist[key] = (dist[key] || 0) + n;
     }
     distEl.innerHTML = Object.entries(dist).map(([k, n]) => {
-      const e = META.ESPECIALIDADES[k];
-      const color = e ? e.color : (META.TIPOS[k] ? META.TIPOS[k].color : '#889');
-      const label = e ? `${e.emoji} ${e.label}` : k;
-      return `<span class="pill" style="--c:${color}">${label} ${n}</span>`;
-    }).join('') || '';
+      const color = META.ESPECIALIDADES[k]?.color || META.TIPOS[k]?.color || '#889';
+      return `<span class="pill" style="--c:${color}">${distLabel(k)} ${n}</span>`;
+    }).join('');
 
     const ids = Object.keys(deck).map(Number).sort((a, b) => a - b);
     listEl.innerHTML = ids.map((id) => {
       const c = byId.get(id);
-      const esp = META.ESPECIALIDADES[c.especialidad];
-      const color = esp ? esp.color : META.TIPOS[c.tipo].color;
-      return `<li style="--c:${color}">
+      return `<li style="--c:${colorOf(c)}">
         <img src="${imgUrl(c.imagen)}" alt="${c.nombre}" width="40" height="40" />
         <span class="dn" data-open="${id}" role="button">${c.nombre}</span>
         <span class="qty">
-          <button data-dec="${id}" aria-label="Quitar">−</button>
+          <button data-dec="${id}" aria-label="-">−</button>
           <b>${deck[id]}</b>
-          <button data-inc="${id}" aria-label="Agregar">+</button>
+          <button data-inc="${id}" aria-label="+">+</button>
         </span>
       </li>`;
-    }).join('') || `<li class="deck-empty">Todavía no agregaste cartas.</li>`;
+    }).join('') || `<li class="deck-empty">${t('deck.empty')}</li>`;
   }
 
   listEl.addEventListener('click', (e) => {
@@ -364,30 +367,38 @@ const meta = { NIVELES, ESPECIALIDADES, TIPOS, base };
   document.getElementById('deck-hide').addEventListener('click', () => { drawer.hidden = true; });
 
   document.getElementById('deck-clear').addEventListener('click', () => {
-    if (deckTotal() && confirm('¿Vaciar el mazo?')) { deck = {}; saveDeck(); renderDeck(); }
+    if (deckTotal() && confirm(t('deck.confirmClear'))) { deck = {}; saveDeck(); renderDeck(); }
   });
   document.getElementById('deck-copy').addEventListener('click', () => {
     const ids = Object.keys(deck).map(Number).sort((a, b) => a - b);
-    const text = ids.map((id) => `${deck[id]}x ${byId.get(id).nombre}`).join('\n') || '(mazo vacío)';
-    navigator.clipboard?.writeText(text).then(() => pulse('Lista copiada')).catch(() => pulse('No se pudo copiar'));
+    const text = ids.map((id) => `${deck[id]}x ${byId.get(id).nombre}`).join('\n') || t('deck.emptyList');
+    navigator.clipboard?.writeText(text).then(() => pulse(t('deck.listCopied'))).catch(() => pulse(t('deck.copyFail')));
   });
   document.getElementById('deck-share').addEventListener('click', () => {
     const enc = Object.entries(deck).map(([id, n]) => `${id}.${n}`).join(',');
     const url = `${location.origin}${location.pathname}?deck=${enc}`;
-    navigator.clipboard?.writeText(url).then(() => pulse('Enlace copiado')).catch(() => pulse(url));
+    navigator.clipboard?.writeText(url).then(() => pulse(t('deck.linkCopied'))).catch(() => pulse(url));
+  });
+
+  /* ---------- idioma ---------- */
+  document.addEventListener('langchange', () => {
+    apply();               // refresca el contador de resultados
+    renderDeck();          // refresca etiquetas del deck
+    if (modalId != null) openModal(modalId); // re-render del modal abierto
   });
 
   /* ---------- utilidades ---------- */
   let toastTimer;
   function pulse(msg) {
-    let t = document.getElementById('toast');
-    if (!t) { t = document.createElement('div'); t.id = 'toast'; document.body.appendChild(t); }
-    t.textContent = msg; t.classList.add('show');
+    let el = document.getElementById('toast');
+    if (!el) { el = document.createElement('div'); el.id = 'toast'; document.body.appendChild(el); }
+    el.textContent = msg; el.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.remove('show'), 1600);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 1600);
   }
   function flash(el) { el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 300); }
 
+  apply();
   renderDeck();
 </script>
 
@@ -409,7 +420,6 @@ const meta = { NIVELES, ESPECIALIDADES, TIPOS, base };
   .chip:hover { color: var(--text); border-color: var(--c, var(--accent)); }
   .chip.active { color: #0a0e1a; font-weight: 700; background: var(--c, var(--accent)); border-color: var(--c, var(--accent)); }
   .result-count { margin: 12px 0 0; color: var(--muted); font-size: 13px; }
-  .result-count span { color: var(--text); font-weight: 700; }
 
   .grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
   .card { position: relative; background: linear-gradient(180deg, var(--panel), var(--bg-soft)); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; transition: transform .15s, border-color .15s, box-shadow .15s; }
@@ -433,6 +443,7 @@ const meta = { NIVELES, ESPECIALIDADES, TIPOS, base };
 
   /* Modal */
   .modal-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(4,7,15,.82); backdrop-filter: blur(6px); display: grid; place-items: center; padding: 20px; }
+  .modal-backdrop[hidden] { display: none; }
   .modal { position: relative; width: min(860px, 96vw); max-height: 92vh; overflow: auto; background: linear-gradient(180deg, #141b30, #0c1120); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
   .modal-body { display: grid; grid-template-columns: 300px 1fr; gap: 28px; padding: 28px; }
   @media (max-width: 680px) { .modal-body { grid-template-columns: 1fr; gap: 18px; padding: 20px; } }
@@ -442,9 +453,8 @@ const meta = { NIVELES, ESPECIALIDADES, TIPOS, base };
   .modal-nav:hover { border-color: var(--accent); color: var(--accent); }
   .modal-nav.prev { left: 10px; } .modal-nav.next { right: 10px; }
   @media (max-width: 680px) { .modal-nav { top: auto; bottom: 14px; transform: none; height: 40px; } }
-  .m-art { text-align: center; }
+  .m-art { text-align: center; border-radius: 16px; padding: 22px; background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--c) 32%, transparent), transparent 70%), linear-gradient(180deg, #10162a, #0a0e1a); border: 1px solid var(--line); box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 40%, transparent); align-self: start; }
   .m-art img { width: 100%; max-width: 256px; height: auto; filter: drop-shadow(0 8px 20px rgba(0,0,0,.6)); }
-  .m-art { border-radius: 16px; padding: 22px; background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--c) 32%, transparent), transparent 70%), linear-gradient(180deg, #10162a, #0a0e1a); border: 1px solid var(--line); box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 40%, transparent); align-self: start; }
   .m-art .cardno { display: block; margin-top: 12px; font-family: 'Orbitron', sans-serif; font-size: 12px; letter-spacing: 2px; color: var(--muted); }
   .m-info h3 { font-family: 'Orbitron', sans-serif; font-size: clamp(22px, 4vw, 32px); margin: 6px 0 16px; }
   .badges { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -488,7 +498,7 @@ const meta = { NIVELES, ESPECIALIDADES, TIPOS, base };
   .deck-list img { border-radius: 6px; background: #0b1120; }
   .deck-list .dn { font-size: 13px; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .deck-list .dn:hover { color: var(--accent); }
-  .deck-list .deck-empty { display: block; grid-template-columns: none; color: var(--muted); font-size: 13px; text-align: center; padding: 20px; border-left: 1px solid var(--line); }
+  .deck-list .deck-empty { display: block; color: var(--muted); font-size: 13px; text-align: center; padding: 20px; border-left: 1px solid var(--line); }
   .qty { display: flex; align-items: center; gap: 8px; }
   .qty button { width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg-soft); color: var(--text); cursor: pointer; font-size: 14px; line-height: 1; }
   .qty button:hover { border-color: var(--accent); color: var(--accent); }
