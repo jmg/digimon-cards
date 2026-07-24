@@ -24,103 +24,65 @@ const niv = NIVELES[c.nivel];
 const accent = esp ? esp.color : TIPOS[c.tipo].color;
 
 const ataques = [
-  { icon: '○', name: c.ataque_o, power: c.poder_o, cls: 'circle' },
-  { icon: '△', name: c.ataque_t, power: c.poder_t, cls: 'triangle' },
-  { icon: '✗', name: c.ataque_x, power: c.poder_x, cls: 'cross' },
+  { icon: '○', name: c.ataque_o, power: c.poder_o, bg: '#4dd0ff' },
+  { icon: '△', name: c.ataque_t, power: c.poder_t, bg: '#ffcf4a' },
+  { icon: '✗', name: c.ataque_x, power: c.poder_x, bg: '#ff6b6b' },
 ].filter((a) => a.name);
 ---
 <Base title={`${c.nombre} — Digital Card Battle`} description={c.efecto || `${c.tipo} card from Digimon Digital Card Battle`}>
-  <div class="topnav">
-    <a href={base} data-i18n="detail.back">← All cards</a>
-    <div class="pager">
-      <a href={href(prev)} title={prev.nombre}>#{slug(prev)}</a>
-      <a href={href(next)} title={next.nombre}>#{slug(next)}</a>
+  <div class="flex items-center justify-between py-5 text-sm">
+    <a class="text-muted-foreground hover:text-brand" href={base} data-i18n="detail.back">← All cards</a>
+    <div class="flex gap-2">
+      <a class="ui-btn-outline h-8 px-3 font-display text-xs" href={href(prev)} title={prev.nombre}>#{slug(prev)}</a>
+      <a class="ui-btn-outline h-8 px-3 font-display text-xs" href={href(next)} title={next.nombre}>#{slug(next)}</a>
     </div>
   </div>
 
-  <article class="detail" style={`--c:${accent}`}>
-    <div class="art">
-      <div class="art-frame">
-        <img src={img(c.imagen)} alt={c.nombre} width="256" height="256" />
+  <article class="grid items-start gap-9 md:grid-cols-[minmax(0,320px)_1fr]" style={`--c:${accent}`}>
+    <div class="text-center md:sticky md:top-24">
+      <div class="rounded-2xl border p-7" style={`background:radial-gradient(circle at 50% 35%, color-mix(in srgb, ${accent} 32%, transparent), transparent 70%), hsl(240 10% 5%); box-shadow: 0 0 0 1px color-mix(in srgb, ${accent} 40%, transparent), 0 20px 50px rgb(0 0 0 / .5)`}>
+        <img src={img(c.imagen)} alt={c.nombre} width="256" height="256" class="mx-auto w-full max-w-[256px] drop-shadow-xl" />
       </div>
-      <span class="cardno">CARD #{slug(c)}</span>
+      <span class="mt-3.5 inline-block font-display text-[13px] tracking-[2px] text-muted-foreground">CARD #{slug(c)}</span>
     </div>
 
-    <div class="info">
-      <div class="badges">
-        <span class="badge type" data-cat="tipo" data-key={c.tipo}>{catLabel(TIPOS[c.tipo], L)}</span>
-        {esp && <span class="badge" data-cat="esp" data-key={c.especialidad}>{esp.emoji} {catLabel(esp, L)}</span>}
-        {niv && <span class="badge lvl" data-cat="niv" data-key={c.nivel} style={`--l:${niv.color}`}>{catLabel(niv, L)}</span>}
+    <div>
+      <div class="mb-2.5 flex flex-wrap gap-2">
+        <span class="badge-solid" data-cat="tipo" data-key={c.tipo} style={`background:${accent}`}>{catLabel(TIPOS[c.tipo], L)}</span>
+        {esp && <span class="ui-badge" data-cat="esp" data-key={c.especialidad}>{esp.emoji} {catLabel(esp, L)}</span>}
+        {niv && <span class="badge-solid" data-cat="niv" data-key={c.nivel} style={`background:${niv.color}`}>{catLabel(niv, L)}</span>}
       </div>
-      <h1>{c.nombre}</h1>
+      <h1 class="mb-5 font-display text-3xl sm:text-4xl">{c.nombre}</h1>
 
       {c.tipo === 'Digimon' && (
-        <div class="statblock">
-          <div class="stat"><span data-i18n="stat.hp">HP</span><b>{c.hp}</b></div>
-          <div class="stat"><span data-i18n="stat.dp">DP · cost</span><b>{c.dp}</b></div>
-          <div class="stat"><span data-i18n="stat.pp">+P · gives</span><b>{c.pp}</b></div>
+        <div class="mb-6 grid grid-cols-3 gap-3">
+          <div class="stat-tile"><span class="block text-[11px] uppercase tracking-wide text-muted-foreground" data-i18n="stat.hp">HP</span><b class="font-display text-2xl" style={`color:${accent}`}>{c.hp}</b></div>
+          <div class="stat-tile"><span class="block text-[11px] uppercase tracking-wide text-muted-foreground" data-i18n="stat.dp">DP · cost</span><b class="font-display text-2xl" style={`color:${accent}`}>{c.dp}</b></div>
+          <div class="stat-tile"><span class="block text-[11px] uppercase tracking-wide text-muted-foreground" data-i18n="stat.pp">+P · gives</span><b class="font-display text-2xl" style={`color:${accent}`}>{c.pp}</b></div>
         </div>
       )}
 
       {ataques.length > 0 && (
-        <section class="attacks">
-          <h2 data-i18n="modal.attacks">Attacks</h2>
-          {ataques.map((a) => (
-            <div class={`attack ${a.cls}`}>
-              <span class="ic">{a.icon}</span>
-              <span class="an">{a.name}</span>
-              <span class="ap">{a.power > 0 ? a.power : <span data-i18n="attack.effect">Effect</span>}</span>
-            </div>
-          ))}
+        <section class="mb-6">
+          <h2 class="mb-3 text-sm font-medium uppercase tracking-wider text-muted-foreground" data-i18n="modal.attacks">Attacks</h2>
+          <div class="flex flex-col gap-2">
+            {ataques.map((a) => (
+              <div class="attack-row">
+                <span class="attack-ic" style={`background:${a.bg}`}>{a.icon}</span>
+                <span class="text-[15px] font-semibold">{a.name}</span>
+                <span class="font-display text-base">{a.power > 0 ? a.power : <span data-i18n="attack.effect">Effect</span>}</span>
+              </div>
+            ))}
+          </div>
         </section>
       )}
 
       {c.efecto && (
-        <section class="effect">
-          <h2 data-i18n={c.tipo === 'Digimon' ? 'effect.support' : 'effect.plain'}>{c.tipo === 'Digimon' ? 'Support effect' : 'Effect'}</h2>
-          <p>{c.efecto}</p>
+        <section>
+          <h2 class="mb-3 text-sm font-medium uppercase tracking-wider text-muted-foreground" data-i18n={c.tipo === 'Digimon' ? 'effect.support' : 'effect.plain'}>{c.tipo === 'Digimon' ? 'Support effect' : 'Effect'}</h2>
+          <p class="rounded-md border bg-secondary/30 p-4 text-[15px] leading-relaxed" style={`border-left:3px solid ${accent}`}>{c.efecto}</p>
         </section>
       )}
     </div>
   </article>
 </Base>
-
-<style>
-  .topnav { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; font-size: 14px; }
-  .topnav a { color: var(--muted); }
-  .topnav a:hover { color: var(--accent); }
-  .pager { display: flex; gap: 8px; }
-  .pager a { border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; font-family: 'Orbitron', sans-serif; font-size: 12px; }
-
-  .detail { display: grid; grid-template-columns: minmax(0, 320px) 1fr; gap: 36px; align-items: start; }
-  @media (max-width: 720px) { .detail { grid-template-columns: 1fr; gap: 22px; } }
-
-  .art { position: sticky; top: 90px; text-align: center; }
-  @media (max-width: 720px) { .art { position: static; } }
-  .art-frame { border-radius: 20px; padding: 28px; background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--c) 32%, transparent), transparent 70%), linear-gradient(180deg, #10162a, #0a0e1a); border: 1px solid var(--line); box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 40%, transparent), 0 20px 50px rgba(0,0,0,.5); }
-  .art-frame img { width: 100%; height: auto; max-width: 256px; filter: drop-shadow(0 6px 16px rgba(0,0,0,.6)); }
-  .cardno { display: inline-block; margin-top: 14px; font-family: 'Orbitron', sans-serif; font-size: 13px; letter-spacing: 2px; color: var(--muted); }
-
-  .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
-  .badge { font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; }
-  .badge.type { color: #0a0e1a; background: var(--c); font-weight: 700; border-color: var(--c); }
-  .badge.lvl { color: #0a0e1a; background: var(--l); font-weight: 700; border-color: var(--l); }
-  .info h1 { font-family: 'Orbitron', sans-serif; font-size: clamp(28px, 5vw, 42px); margin: 0 0 20px; }
-
-  .statblock { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 26px; }
-  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; text-align: center; }
-  .stat span { display: block; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
-  .stat b { font-family: 'Orbitron', sans-serif; font-size: 24px; color: var(--c); }
-
-  h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); margin: 0 0 12px; }
-  .attacks { margin-bottom: 26px; }
-  .attack { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; margin-bottom: 8px; }
-  .attack .ic { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 8px; font-size: 16px; font-weight: 700; color: #0a0e1a; }
-  .attack.circle .ic { background: #4dd0ff; }
-  .attack.triangle .ic { background: #ffcf4a; }
-  .attack.cross .ic { background: #ff6b6b; }
-  .attack .an { font-size: 15px; font-weight: 600; }
-  .attack .ap { font-family: 'Orbitron', sans-serif; font-size: 16px; color: var(--text); }
-
-  .effect p { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--c); border-radius: 10px; padding: 16px 18px; margin: 0; line-height: 1.6; font-size: 15px; }
-</style>

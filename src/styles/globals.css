@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* shadcn design tokens — dark, game-tuned (zinc base + cyan brand accent). */
+@layer base {
+  :root {
+    --background: 240 10% 4%;
+    --foreground: 0 0% 96%;
+    --card: 240 8% 7%;
+    --card-foreground: 0 0% 96%;
+    --popover: 240 9% 6%;
+    --popover-foreground: 0 0% 96%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 240 6% 10%;
+    --secondary: 240 5% 14%;
+    --secondary-foreground: 0 0% 96%;
+    --muted: 240 5% 14%;
+    --muted-foreground: 240 5% 65%;
+    --accent: 240 5% 16%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5% 16%;
+    --input: 240 5% 18%;
+    --ring: 190 90% 55%;
+    --brand: 190 95% 55%;
+    --brand-foreground: 240 10% 6%;
+    --radius: 0.65rem;
+  }
+
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background-image:
+      radial-gradient(1100px 560px at 82% -12%, hsl(200 70% 12% / 0.55), transparent 60%),
+      radial-gradient(900px 480px at -8% 8%, hsl(255 60% 14% / 0.5), transparent 55%);
+    background-attachment: fixed;
+  }
+  ::selection { background: hsl(var(--brand) / 0.3); }
+}
+
+/* shadcn-style component primitives (class-based, no React runtime). */
+@layer components {
+  .ui-card {
+    @apply rounded-lg border bg-card text-card-foreground shadow-sm;
+  }
+  .ui-badge {
+    @apply inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-xs font-medium
+           text-muted-foreground transition-colors;
+  }
+
+  .ui-btn {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md
+           text-sm font-medium ring-offset-background transition-colors
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring
+           focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50
+           cursor-pointer h-9 px-4 py-2;
+  }
+  .ui-btn-outline { @apply ui-btn border bg-transparent hover:bg-accent hover:text-accent-foreground; }
+  .ui-btn-secondary { @apply ui-btn bg-secondary text-secondary-foreground hover:bg-secondary/80; }
+  .ui-btn-ghost { @apply ui-btn hover:bg-accent hover:text-accent-foreground; }
+  .ui-btn-brand { @apply ui-btn text-brand-foreground hover:brightness-110; background: hsl(var(--brand)); }
+
+  .ui-input {
+    @apply flex h-10 w-full rounded-md border bg-transparent px-3 py-2 text-sm
+           placeholder:text-muted-foreground focus-visible:outline-none
+           focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2
+           ring-offset-background transition-colors;
+  }
+
+  /* toggle chip (shadcn toggle/badge hybrid) */
+  .ui-chip {
+    @apply inline-flex items-center gap-1 rounded-full border bg-secondary/40 px-3 py-1
+           text-[13px] text-muted-foreground transition-colors cursor-pointer
+           hover:text-foreground;
+  }
+  .ui-chip.active {
+    @apply border-transparent font-semibold text-primary-foreground;
+    background: hsl(var(--brand));
+  }
+
+  /* game-specific primitives, shared by Astro templates and the modal/deck JS */
+  .card-tile {
+    @apply ui-card relative overflow-hidden transition-all duration-150
+           hover:-translate-y-1;
+  }
+  .card-tile:hover { border-color: var(--c, hsl(var(--brand))); box-shadow: 0 12px 30px -8px rgb(0 0 0 / 0.6), 0 0 0 1px var(--c, hsl(var(--brand))); }
+  .card-art {
+    @apply relative grid aspect-square place-items-center border-b p-3;
+    background: radial-gradient(circle at 50% 32%, color-mix(in srgb, var(--c) 24%, transparent), transparent 70%), hsl(240 10% 5%);
+  }
+  .stat-tile { @apply rounded-md border bg-secondary/30 p-2.5 text-center; }
+  .attack-row {
+    @apply grid items-center gap-3 rounded-md border bg-secondary/30 px-3 py-2;
+    grid-template-columns: 32px 1fr auto;
+  }
+  .attack-ic { @apply grid h-7 w-7 place-items-center rounded-md text-sm font-bold text-black; }
+  .pill { @apply inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px]; }
+  .deck-item {
+    @apply grid items-center gap-2.5 rounded-md border bg-secondary/30 px-2.5 py-1.5;
+    grid-template-columns: 40px 1fr auto;
+    border-left: 3px solid var(--c, hsl(var(--border)));
+  }
+  .badge-solid { @apply inline-flex items-center rounded-md px-2 py-0.5 text-xs font-semibold text-black; }
+}
+
+/* stateful bits toggled by JS */
+.add-deck.flash { transform: scale(1.3); background: hsl(var(--brand)); color: #000; }
+#toast { position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%) translateY(10px); z-index: 60; opacity: 0; pointer-events: none; transition: all .2s; }
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.card[hidden], .deck-drawer[hidden], .modal-backdrop[hidden], [hidden] { display: none !important; }
+img { image-rendering: auto; }

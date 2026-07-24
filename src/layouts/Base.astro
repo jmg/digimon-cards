@@ -1,9 +1,10 @@
 ---
+import '../styles/globals.css';
 const { title, description } = Astro.props;
 const base = import.meta.env.BASE_URL;
 ---
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -13,98 +14,42 @@ const base = import.meta.env.BASE_URL;
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🃏</text></svg>" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Orbitron:wght@600;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Orbitron:wght@600;800&display=swap" rel="stylesheet" />
   </head>
-  <body>
-    <header class="site-header">
-      <a class="brand" href={base}>
-        <span class="brand-mark">🃏</span>
-        <span>
-          <strong>Digital Card Battle</strong>
-          <em data-i18n="brand.tag">Card database · PS1</em>
-        </span>
-      </a>
-      <div class="header-actions">
-        <a class="src" href={base} data-i18n="nav.count">301 cards</a>
-        <button class="lang-toggle" data-lang-toggle data-i18n="lang.other" aria-label="Language">ES</button>
+  <body class="flex min-h-screen flex-col">
+    <header class="sticky top-0 z-20 border-b border-border/70 bg-background/80 backdrop-blur">
+      <div class="container flex h-14 items-center justify-between gap-4">
+        <a class="flex items-center gap-3" href={base}>
+          <span class="text-2xl" style="filter: drop-shadow(0 0 8px hsl(var(--brand)/.6))">🃏</span>
+          <span class="leading-tight">
+            <strong class="block font-display text-[15px] tracking-wide">Digital Card Battle</strong>
+            <em class="text-xs not-italic text-muted-foreground" data-i18n="brand.tag">Card database · PS1</em>
+          </span>
+        </a>
+        <div class="flex items-center gap-2">
+          <a class="hidden rounded-full border border-border bg-secondary/40 px-3 py-1.5 text-[13px] text-brand sm:inline-block" href={base} data-i18n="nav.count">301 cards</a>
+          <button class="ui-btn-outline h-8 px-3 text-xs font-semibold tracking-wide" data-lang-toggle data-i18n="lang.other" aria-label="Language">ES</button>
+        </div>
       </div>
     </header>
-    <main>
+
+    <main class="container flex-1 pb-20">
       <slot />
     </main>
-    <footer class="site-footer">
-      <p data-i18n-html="footer">
-        Data and images extracted from <em>Digimon: Digital Card Battle</em> (Bandai, 2000)
-        directly from the game's internal database. Unofficial project, for archival and
-        study purposes only. Digimon © Bandai.
-      </p>
+
+    <footer class="border-t border-border/70">
+      <div class="container py-6">
+        <p class="mx-auto max-w-2xl text-center text-xs leading-relaxed text-muted-foreground" data-i18n-html="footer">
+          Data and images extracted from <em>Digimon: Digital Card Battle</em> (Bandai, 2000)
+          directly from the game's internal database. Card art AI-upscaled 4×. Unofficial
+          project, for archival and study purposes only. Digimon © Bandai.
+        </p>
+      </div>
     </footer>
 
     <script>
       import { initLang } from '../i18n-client.js';
       initLang();
     </script>
-    <style is:global>
-      :root {
-        --bg: #0a0e1a;
-        --bg-soft: #121829;
-        --panel: #1a2138;
-        --panel-2: #232c48;
-        --line: #2e3a5c;
-        --text: #e8ecf7;
-        --muted: #97a3c4;
-        --accent: #4dd0ff;
-        --accent-2: #ffcf4a;
-        font-family: 'Chakra Petch', system-ui, sans-serif;
-      }
-      * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
-      body {
-        margin: 0;
-        background:
-          radial-gradient(1200px 600px at 80% -10%, #1b2648 0, transparent 60%),
-          radial-gradient(1000px 500px at -10% 10%, #191f3a 0, transparent 55%),
-          var(--bg);
-        color: var(--text);
-        min-height: 100vh;
-        display: flex;
-        flex-direction: column;
-      }
-      a { color: inherit; text-decoration: none; }
-      main { flex: 1; width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 20px 64px; }
-
-      .site-header {
-        position: sticky; top: 0; z-index: 20;
-        display: flex; align-items: center; justify-content: space-between;
-        gap: 16px; padding: 14px 20px;
-        background: rgba(10, 14, 26, 0.82);
-        backdrop-filter: blur(10px);
-        border-bottom: 1px solid var(--line);
-      }
-      .brand { display: flex; align-items: center; gap: 12px; }
-      .brand-mark { font-size: 28px; filter: drop-shadow(0 0 8px rgba(77,208,255,.5)); }
-      .brand strong { font-family: 'Orbitron', sans-serif; letter-spacing: .5px; display: block; font-size: 17px; }
-      .brand em { color: var(--muted); font-style: normal; font-size: 12px; }
-      .header-actions { display: flex; align-items: center; gap: 8px; }
-      .src {
-        font-size: 13px; color: var(--accent);
-        border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px;
-        background: var(--panel);
-      }
-      .lang-toggle {
-        font-family: inherit; font-size: 12px; font-weight: 700; letter-spacing: .5px;
-        color: var(--muted); background: var(--panel);
-        border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px;
-        cursor: pointer; transition: all .15s;
-      }
-      .lang-toggle:hover { color: var(--accent); border-color: var(--accent); }
-      .site-footer {
-        border-top: 1px solid var(--line);
-        padding: 24px 20px; text-align: center;
-      }
-      .site-footer p { max-width: 720px; margin: 0 auto; color: var(--muted); font-size: 12.5px; line-height: 1.6; }
-
-      img { image-rendering: pixelated; }
-    </style>
   </body>
 </html>

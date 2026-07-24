@@ -15,12 +15,13 @@
   "poder_t": 670,
   "ataque_x": "Shining Blade",
   "poder_x": 0,
-  "efecto": "Add number of DP Cards in DP Slot x100 to own Attack Power."
+  "efecto": "Add number of DP Cards in DP Slot x100 to own Attack Power.",
+  "search": "imperialdramon mega fire eternal zeal shining blade"
  },
  {
   "id": 1,
   "imagen": "001_Omnimon_e1.png",
-  "nombre": "Omnimon *e1",
+  "nombre": "Omnimon I",
   "tipo": "Digimon",
   "nivel": "U",
   "especialidad": "Fire",
@@ -33,7 +34,8 @@
   "poder_t": 560,
   "ataque_x": "Double Shot",
   "poder_x": 0,
-  "efecto": "Change own   Specialty to *a0. Boost own Attack Power +100."
+  "efecto": "Change own Specialty to 🔥 Fire. Boost own Attack Power +100.",
+  "search": "omnimon *e1 transcendent sword garuru cannon double shot"
  },
  {
   "id": 2,
@@ -51,7 +53,8 @@
   "poder_t": 670,
   "ataque_x": "Dramon Cutter",
   "poder_x": 380,
-  "efecto": "Add number of Cards in Hand x100 to own Attack Power."
+  "efecto": "Add number of Cards in Hand x100 to own Attack Power.",
+  "search": "wargreymon terra force great tornado dramon cutter"
  },
  {
   "id": 3,
@@ -69,7 +72,8 @@
   "poder_t": 560,
   "ataque_x": "Life Force",
   "poder_x": 200,
-  "efecto": "Digimon KO'd in battle revives with 500 HP. Battle is still lost."
+  "efecto": "Digimon KO'd in battle revives with 500 HP. Battle is still lost.",
+  "search": "phoenixmon crimson flame crimson flare life force"
  },
  {
   "id": 4,
@@ -87,7 +91,8 @@
   "poder_t": 620,
   "ataque_x": "Electric Bolt",
   "poder_x": 450,
-  "efecto": "If own Specialty is *a0, boost own Attack Power +300."
+  "efecto": "If own Specialty is 🔥 Fire, boost own Attack Power +300.",
+  "search": "paildramon desperado blaster super flash electric bolt"
  },
  {
   "id": 5,
@@ -105,7 +110,8 @@
   "poder_t": 710,
   "ataque_x": "Giga Heat",
   "poder_x": 550,
-  "efecto": "None"
+  "efecto": "None",
+  "search": "gigadramon giga byte wing evil claw giga heat"
  },
  {
   "id": 6,
@@ -123,7 +129,8 @@
   "poder_t": 600,
   "ataque_x": "Powerful Flame",
   "poder_x": 0,
-  "efecto": "Boost own Attack  Power +300."
+  "efecto": "Boost own Attack Power +300.",
+  "search": "realmetalgreymon tera destroyer metal slash ii powerful flame"
  },
  {
   "id": 7,
@@ -141,7 +148,8 @@
   "poder_t": 550,
   "ataque_x": "Eagle Claw",
   "poder_x": 320,
-  "efecto": "If own Attack is  [○], attack first."
+  "efecto": "If own Attack is ○, attack first.",
+  "search": "garudamon wing blade crimson claw eagle claw"
  },
  {
   "id": 8,
@@ -159,7 +167,8 @@
   "poder_t": 520,
   "ataque_x": "Hyper Heat Blast",
   "poder_x": 370,
-  "efecto": "If own Specialty is *a0, own Attack  Power is doubled."
+  "efecto": "If own Specialty is 🔥 Fire, own Attack Power is doubled.",
+  "search": "mastertyrannomon master fire master claw hyper heat blast"
  },
  {
   "id": 9,
@@ -177,7 +186,8 @@
   "poder_t": 540,
   "ataque_x": "Flame of Fury",
   "poder_x": 0,
-  "efecto": "If own Level is [U], boost own Attack Power +500."
+  "efecto": "If own Level is Ultimate, boost own Attack Power +500.",
+  "search": "metalgreymon fire blast metal slash flame of fury"
  },
  {
   "id": 10,
@@ -195,7 +205,8 @@
   "poder_t": 510,
   "ataque_x": "Hard Tackle",
   "poder_x": 0,
-  "efecto": "None"
+  "efecto": "None",
+  "search": "vermilimon volcano strike ii vermin blaze hard tackle"
  },
  {
   "id": 11,
@@ -213,7 +224,8 @@
   "poder_t": 400,
   "ataque_x": "Cosmic Flash",
   "poder_x": 200,
-  "efecto": "Lower opponent's  [○] Attack Power  to 0."
+  "efecto": "Lower opponent's ○ Attack Power to 0.",
+  "search": "meteormon big bang blow falling star cosmic flash"
  },
  {
   "id": 12,
@@ -231,7 +243,8 @@
   "poder_t": 480,
   "ataque_x": "Heart Breaker",
   "poder_x": 0,
-  "efecto": "If own Level is *ea, boost own Attack Power +300."
+  "efecto": "If own Level is Armor, boost own Attack Power +300.",
+  "search": "exveemon ex-laser power crunch heart breaker"
  },
  {
   "id": 13,
@@ -249,7 +262,8 @@
   "poder_t": 450,
   "ataque_x": "Invisible Shot",
   "poder_x": 200,
-  "efecto": "If own attack is [△], attack first."
+  "efecto": "If own attack is △, attack first.",
+  "search": "aquilamon mach impulse penetrator invisible shot"
  },
  {
   "id": 14,
@@ -267,7 +281,8 @@
   "poder_t": 420,
   "ataque_x": "Fire Wall",
   "poder_x": 0,
-  "efecto": "If own Level is [C], boost own Attack Power +300."
+  "efecto": "If own Level is Champion, boost own Attack Power +300.",
+  "search": "greymon nova blast great antler fire wall"
  },
  {
   "id": 15,
@@ -285,7 +300,8 @@
   "poder_t": 420,
   "ataque_x": "Magical Monkey Punch",
   "poder_x": 0,
-  "efecto": "Change own   Specialty to *a0. Boost own Attack Power +200."
+  "efecto": "Change own Specialty to 🔥 Fire. Boost own Attack Power +200.",
+  "search": "apemon angry spike bone stick magical monkey punch"
  },
  {
   "id": 16,
@@ -303,7 +319,8 @@
   "poder_t": 380,
   "ataque_x": "Wild Buster",
   "poder_x": 150,
-  "efecto": "None"
+  "efecto": "None",
+  "search": "tyrannomon blaze blast dino kick wild buster"
  },
  {
   "id": 17,
@@ -321,7 +338,8 @@
   "poder_t": 260,
   "ataque_x": "Guarding Tusk",
   "poder_x": 200,
-  "efecto": "None"
+  "efecto": "None",
+  "search": "monochromon volcanic strike big blaze guarding tusk"
  },
  {
   "id": 18,
@@ -339,7 +357,8 @@
   "poder_t": 300,
   "ataque_x": "Heat Wave",
   "poder_x": 220,
-  "efecto": "If opponent's Specialty is *a1, own Attack Power is tripled."
+  "efecto": "If opponent's Specialty is ❄️ Ice, own Attack Power is tripled.",
+  "search": "meramon fireball magma bomb heat wave"
  },
  {
   "id": 19,
@@ -357,7 +376,8 @@
   "poder_t": 360,
   "ataque_x": "Heat Uppercut",
   "poder_x": 220,
-  "efecto": "Use [○] and Boost own [○] Attack Power +400."
+  "efecto": "Use ○ and Boost own ○ Attack Power +400.",
+  "search": "centarumon solar ray jet kick heat uppercut"
  },
  {
   "id": 20,
@@ -375,7 +395,8 @@
   "poder_t": 310,
   "ataque_x": "Mach Grinder",
   "poder_x": 130,
-  "efecto": "Attack first."
+  "efecto": "Attack first.",
+  "search": "birdramon meteor wing fire flap mach grinder"
  },
  {
   "id": 21,
@@ -393,7 +414,8 @@
   "poder_t": 290,
   "ataque_x": "Sub Machine Gun",
   "poder_x": 120,
-  "efecto": "Own HP become 10. Boost own Attack Power +500."
+  "efecto": "Own HP become 10. Boost own Attack Power +500.",
+  "search": "tankmon hyper cannon poison drive sub machine gun"
  },
  {
   "id": 22,
@@ -411,7 +433,8 @@
   "poder_t": 310,
   "ataque_x": "Rest",
   "poder_x": 0,
-  "efecto": "Discard all own DP Cards in DP  Slot, boost own  Attack Power +300."
+  "efecto": "Discard all own DP Cards in DP Slot, boost own Attack Power +300.",
+  "search": "redvegiemon rotten rainballs red zone rest"
  },
  {
   "id": 23,
@@ -429,7 +452,8 @@
   "poder_t": 360,
   "ataque_x": "Bit Speed",
   "poder_x": 220,
-  "efecto": "Own [○] Attack Power becomes same as own HP."
+  "efecto": "Own ○ Attack Power becomes same as own HP.",
+  "search": "piddomon fire feather apollo tornado bit speed"
  },
  {
   "id": 24,
@@ -447,7 +471,8 @@
   "poder_t": 460,
   "ataque_x": "Melting Aura",
   "poder_x": 100,
-  "efecto": "Boost own Attack Power +200."
+  "efecto": "Boost own Attack Power +200.",
+  "search": "akatorimon chicken red eyes dirty attack melting aura"
  },
  {
   "id": 25,
@@ -465,7 +490,8 @@
   "poder_t": 390,
   "ataque_x": "Count Down",
   "poder_x": 0,
-  "efecto": "If both Levels are [C], boost own Attack Power +400."
+  "efecto": "If both Levels are Champion, boost own Attack Power +400.",
+  "search": "bombernanimon free throw bomb k.o. punch count down"
  },
  {
   "id": 26,
@@ -483,7 +509,8 @@
   "poder_t": 320,
   "ataque_x": "Thrusting Rush",
   "poder_x": 240,
-  "efecto": "Change own Specialty to *a0."
+  "efecto": "Change own Specialty to 🔥 Fire.",
+  "search": "flarerizamon blaze buster tower of fire thrusting rush"
  },
  {
   "id": 27,
@@ -501,7 +528,8 @@
   "poder_t": 200,
   "ataque_x": "Cross Fire",
   "poder_x": 120,
-  "efecto": "Boost own [○] Attack Power +300."
+  "efecto": "Boost own ○ Attack Power +300.",
+  "search": "agumon pepper breath spirit fire cross fire"
  },
  {
   "id": 28,
@@ -519,7 +547,8 @@
   "poder_t": 210,
   "ataque_x": "Little Burn",
   "poder_x": 0,
-  "efecto": "None"
+  "efecto": "None",
+  "search": "solarmon solar flare soul shocker little burn"
  },
  {
   "id": 29,
@@ -537,7 +566,8 @@
   "poder_t": 170,
   "ataque_x": "Turbo Pecker",
   "poder_x": 130,
-  "efecto": "Boost own Attack Power +200."
+  "efecto": "Boost own Attack Power +200.",
+  "search": "biyomon spiral twister violin attack turbo pecker"
  },
  {
   "id": 30,
@@ -555,7 +585,8 @@
   "poder_t": 220,
   "ataque_x": "Counter Slap",
   "poder_x": 0,
-  "efecto": "Boost own [△] Attack Power +300."
+  "efecto": "Boost own △ Attack Power +300.",
+  "search": "muchomon tropical beak red hot flare counter slap"
  },
  {
   "id": 31,
@@ -573,7 +604,8 @@
   "poder_t": 270,
   "ataque_x": "Karmic Flame",
   "poder_x": 0,
-  "efecto": "Boost own [✗] Attack Power +200."
+  "efecto": "Boost own ✗ Attack Power +200.",
+  "search": "candlemon flame bomber molten wax karmic flame"
  },
  {
   "id": 32,
@@ -591,7 +623,8 @@
   "poder_t": 200,
   "ataque_x": "Magma Stream",
   "poder_x": 150,
-  "efecto": "If opponent's  Specialty is *a1,  own Attack Power is doubled."
+  "efecto": "If opponent's Specialty is ❄️ Ice, own Attack Power is doubled.",
+  "search": "d-otamamon boiling bubble rover claw magma stream"
  },
  {
   "id": 33,
@@ -609,7 +642,8 @@
   "poder_t": 300,
   "ataque_x": "Goburi Rush",
   "poder_x": 300,
-  "efecto": "None"
+  "efecto": "None",
+  "search": "goburimon goburi bomb goburi strike goburi rush"
  },
  {
   "id": 34,
@@ -627,12 +661,13 @@
   "poder_t": 570,
   "ataque_x": "Bazzoka Howl",
   "poder_x": 390,
-  "efecto": "None"
+  "efecto": "None",
+  "search": "vikemon arctic blizzard viking flare bazzoka howl"
  },
  {
   "id": 35,
   "imagen": "035_Omnimon_e2.png",
-  "nombre": "Omnimon *e2",
+  "nombre": "Omnimon II",
   "tipo": "Digimon",
   "nivel": "U",
   "especialidad": "Ice",
@@ -645,7 +680,8 @@
   "poder_t": 800,
   "ataque_x": "Double Shot",
   "poder_x": 0,
-  "efecto": "Change own Specialty to *a1. Recover own HP by +100."
+  "efecto": "Change own Specialty to ❄️ Ice. Recover own HP by +100.",
+  "search": "omnimon *e2 transcendent sword garuru cannon double shot"
  },
  {
   "id": 36,
@@ -663,7 +699,8 @@
   "poder_t": 450,
   "ataque_x": "Poseidon's Divide",
   "poder_x": 400,
-  "efecto": "If own Specialty is *a1, opponent's Support Effect is voided."
+  "efecto": "If own Specialty is ❄️ Ice, opponent's Support Effect is voided.",
+  "search": "metalseadramon river of power hot squeeze poseidon's divide"
  },
  {
   "id": 37,
@@ -681,7 +718,8 @@
   "poder_t": 450,
   "ataque_x": "Giga Cross Freezer",
   "poder_x": 400,
-  "efecto": "If own Cards in  Hand 3 or more, opponent's Attack Power becomes 0."
+  "efecto": "If own Cards in Hand 3 or more, opponent's Attack Power becomes 0.",
+  "search": "metalgarurumon metal wolf claw garuru tomahawk giga cross freezer"
  },
  {
   "id": 38,
@@ -699,7 +737,8 @@
   "poder_t": 480,
   "ataque_x": "Extra Smile",
   "poder_x": 220,
-  "efecto": "Recover own HP by +200."
+  "efecto": "Recover own HP by +200.",
+  "search": "marineangemon ocean love marine shot extra smile"
  },
  {
   "id": 39,
@@ -717,7 +756,8 @@
   "poder_t": 500,
   "ataque_x": "Moonsault Kick",
   "poder_x": 0,
-  "efecto": "Add number of DP Cards in DP Slot x100 to own HP."
+  "efecto": "Add number of DP Cards in DP Slot x100 to own HP.",
+  "search": "weregarurumon wolf claw blow hard moonsault kick"
  },
  {
   "id": 40,
@@ -735,7 +775,8 @@
   "poder_t": 300,
   "ataque_x": "Cold Crusher",
   "poder_x": 250,
-  "efecto": "If own Specialty is *a1, opponent's Attack Power is halved."
+  "efecto": "If own Specialty is ❄️ Ice, opponent's Attack Power is halved.",
+  "search": "zudomon vulcan's hammer horn & tusk cold crusher"
  },
  {
   "id": 41,
@@ -753,7 +794,8 @@
   "poder_t": 390,
   "ataque_x": "Shadow Spin Kick",
   "poder_x": 0,
-  "efecto": "[△] Counterattack. Attack second."
+  "efecto": "△ Counterattack. Attack second.",
+  "search": "panjyamon the fist of ice frozen shockwave shadow spin kick"
  },
  {
   "id": 42,
@@ -771,7 +813,8 @@
   "poder_t": 360,
   "ataque_x": "Ice Reflector",
   "poder_x": 0,
-  "efecto": "[○] Counterattack. Attack second."
+  "efecto": "○ Counterattack. Attack second.",
+  "search": "megaseadramon mail storm lightning javelin ice reflector"
  },
  {
   "id": 43,
@@ -789,7 +832,8 @@
   "poder_t": 360,
   "ataque_x": "Strange Mist",
   "poder_x": 200,
-  "efecto": "Opponent's Support Effect is voided."
+  "efecto": "Opponent's Support Effect is voided.",
+  "search": "waruseadramon dark blast evil icicle strange mist"
  },
  {
   "id": 44,
@@ -807,7 +851,8 @@
   "poder_t": 380,
   "ataque_x": "Aqua Shatter",
   "poder_x": 150,
-  "efecto": "Lower opponent's [○] Attack Power to 0."
+  "efecto": "Lower opponent's ○ Attack Power to 0.",
+  "search": "brachiomon brachio bubble hammerhead aqua shatter"
  },
  {
   "id": 45,
@@ -825,7 +870,8 @@
   "poder_t": 480,
   "ataque_x": "Vision Blinder",
   "poder_x": 360,
-  "efecto": "Lower opponent's [✗] Attack Power to 0."
+  "efecto": "Lower opponent's ✗ Attack Power to 0.",
+  "search": "bluemeramon ice phantom cold flame vision blinder"
  },
  {
   "id": 46,
@@ -843,7 +889,8 @@
   "poder_t": 230,
   "ataque_x": "Ice Wall",
   "poder_x": 0,
-  "efecto": "Opponent uses [○]."
+  "efecto": "Opponent uses ○.",
+  "search": "garurumon howling blaster subzero ice fang ice wall"
  },
  {
   "id": 47,
@@ -861,7 +908,8 @@
   "poder_t": 250,
   "ataque_x": "Northern Light",
   "poder_x": 200,
-  "efecto": "If opponent's Specialty is *a0, own Attack Power is tripled."
+  "efecto": "If opponent's Specialty is 🔥 Fire, own Attack Power is tripled.",
+  "search": "ikkakumon harpoon torpedo heat top northern light"
  },
  {
   "id": 48,
@@ -879,7 +927,8 @@
   "poder_t": 290,
   "ataque_x": "Blast Away",
   "poder_x": 200,
-  "efecto": "If own Attack is not [○], recover own HP by +300."
+  "efecto": "If own Attack is not ○, recover own HP by +300.",
+  "search": "dolphmon pulse blast dolphin kick blast away"
  },
  {
   "id": 49,
@@ -897,7 +946,8 @@
   "poder_t": 220,
   "ataque_x": "Giant Press",
   "poder_x": 150,
-  "efecto": "Own HP become 700."
+  "efecto": "Own HP become 700.",
+  "search": "whamon tidal wave jet arrow giant press"
  },
  {
   "id": 50,
@@ -915,7 +965,8 @@
   "poder_t": 250,
   "ataque_x": "Mind Freezer",
   "poder_x": 100,
-  "efecto": "Opponent's Attack Power is halved."
+  "efecto": "Opponent's Attack Power is halved.",
+  "search": "seadramon ice blast water shock mind freezer"
  },
  {
   "id": 51,
@@ -933,7 +984,8 @@
   "poder_t": 250,
   "ataque_x": "Knight's Dome",
   "poder_x": 160,
-  "efecto": "None"
+  "efecto": "None",
+  "search": "gesomon coral crusher evil punch knight's dome"
  },
  {
   "id": 52,
@@ -951,7 +1003,8 @@
   "poder_t": 200,
   "ataque_x": "Snowball",
   "poder_x": 170,
-  "efecto": "Recover own HP by +200."
+  "efecto": "Recover own HP by +200.",
+  "search": "frigimon subzero ice punch icy breath snowball"
  },
  {
   "id": 53,
@@ -969,7 +1022,8 @@
   "poder_t": 220,
   "ataque_x": "Frog Jump",
   "poder_x": 100,
-  "efecto": "Change opponent's Specialty to *a1."
+  "efecto": "Change opponent's Specialty to ❄️ Ice.",
+  "search": "gekomon symphony crusher noisy echo frog jump"
  },
  {
   "id": 54,
@@ -987,7 +1041,8 @@
   "poder_t": 290,
   "ataque_x": "Iron Scale",
   "poder_x": 210,
-  "efecto": "Lower opponent's  [○] Attack Power to 0."
+  "efecto": "Lower opponent's ○ Attack Power to 0.",
+  "search": "coelamon fossil bite water brick iron scale"
  },
  {
   "id": 55,
@@ -1005,7 +1060,8 @@
   "poder_t": 290,
   "ataque_x": "Dancing Punch",
   "poder_x": 210,
-  "efecto": "Recover own HP by +200."
+  "efecto": "Recover own HP by +200.",
+  "search": "mojyamon icicle fire bone boomerang dancing punch"
  },
  {
   "id": 56,
@@ -1023,7 +1079,8 @@
   "poder_t": 200,
   "ataque_x": "Spin Shatter",
   "poder_x": 150,
-  "efecto": "If opponent used [○], change it to [✗]."
+  "efecto": "If opponent used ○, change it to ✗.",
+  "search": "shellmon hydro blaster drill shell spin shatter"
  },
  {
   "id": 57,
@@ -1037,11 +1094,12 @@
   "pp": 10,
   "ataque_o": "Crystal Cloud",
   "poder_o": 440,
-  "ataque_t": "Drowning Aquarius ",
+  "ataque_t": "Drowning Aquarius",
   "poder_t": 370,
   "ataque_x": "Ice Illusion",
   "poder_x": 170,
-  "efecto": "Change own Specialty to *a1."
+  "efecto": "Change own Specialty to ❄️ Ice.",
+  "search": "sorcerimon crystal cloud drowning aquarius  ice illusion"
  },
  {
   "id": 58,
@@ -1059,7 +1117,8 @@
   "poder_t": 290,
   "ataque_x": "Sub Zero Freeze",
   "poder_x": 180,
-  "efecto": "If opponent's  Specialty is *a0,  own Attack Power is tripled."
+  "efecto": "If opponent's Specialty is 🔥 Fire, own Attack Power is tripled.",
+  "search": "icedevimon frost claw icy shower sub zero freeze"
  },
  {
   "id": 59,
@@ -1077,7 +1136,8 @@
   "poder_t": 250,
   "ataque_x": "Snow Barrier",
   "poder_x": 0,
-  "efecto": "None"
+  "efecto": "None",
+  "search": "hyogamon icy cudgel ice mace snow barrier"
  },
  {
   "id": 60,
@@ -1095,7 +1155,8 @@
   "poder_t": 240,
   "ataque_x": "Ice Strike",
   "poder_x": 0,
-  "efecto": "None"
+  "efecto": "None",
+  "search": "icemon iceball bomb ice block ice strike"
  },
  {
   "id": 61,
@@ -1113,7 +1174,8 @@
   "poder_t": 240,
   "ataque_x": "Big Wave Attack",
   "poder_x": 200,
-  "efecto": "Lower opponent's  [△] Attack Power to 0."
+  "efecto": "Lower opponent's △ Attack Power to 0.",
+  "search": "gomamon marching fishes sharp edge big wave attack"
  },
  {
   "id": 62,
@@ -1131,7 +1193,8 @@
   "poder_t": 220,
   "ataque_x": "Hidden Punch",
   "poder_x": 140,
-  "efecto": "None"
+  "efecto": "None",
+  "search": "gabumon blue blaster little horn hidden punch"
  },
  {
   "id": 63,
@@ -1149,7 +1212,8 @@
   "poder_t": 190,
   "ataque_x": "Water Tower",
   "poder_x": 170,
-  "efecto": "If own HP are less than 200, reduce opponent's Attack Power to 0."
+  "efecto": "If own HP are less than 200, reduce opponent's Attack Power to 0.",
+  "search": "betamon electric shock fin cutter water tower"
  },
  {
   "id": 64,
@@ -1167,7 +1231,8 @@
   "poder_t": 180,
   "ataque_x": "Ice Prism",
   "poder_x": 0,
-  "efecto": "If opponent's Specialty is *a0, reduce opponent's Attack Power to 0."
+  "efecto": "If opponent's Specialty is 🔥 Fire, reduce opponent's Attack Power to 0.",
+  "search": "penguinmon eternal slapping sliding attack ice prism"
  },
  {
   "id": 65,
@@ -1185,7 +1250,8 @@
   "poder_t": 200,
   "ataque_x": "Water Cure",
   "poder_x": 150,
-  "efecto": "If opponent's Specialty is *a0, own Attack Power is doubled."
+  "efecto": "If opponent's Specialty is 🔥 Fire, own Attack Power is doubled.",
+  "search": "gizamon spiral saw frog kick water cure"
  },
  {
   "id": 66,
@@ -1203,7 +1269,8 @@
   "poder_t": 130,
   "ataque_x": "Wrapping Bubble",
   "poder_x": 100,
-  "efecto": "Reduce opponent's [○] Attack Power to 0."
+  "efecto": "Reduce opponent's ○ Attack Power to 0.",
+  "search": "otamamon stun bubble kid claw wrapping bubble"
  },
  {
   "id": 67,
@@ -1221,7 +1288,8 @@
   "poder_t": 200,
   "ataque_x": "Freeze Beam",
   "poder_x": 220,
-  "efecto": "Reduce opponent's [✗] Attack Power to 0."
+  "efecto": "Reduce opponent's ✗ Attack Power to 0.",
+  "search": "snowagumon hail storm little blizzard freeze beam"
  },
  {
   "id": 68,
@@ -1239,7 +1307,8 @@
   "poder_t": 230,
   "ataque_x": "Freezing Gobu Breath",
   "poder_x": 230,
-  "efecto": "None"
+  "efecto": "None",
+  "search": "snowgoburimon bolt strike snow gobu mace freezing gobu breath"
  },
  {
   "id": 69,
@@ -1257,7 +1326,8 @@
   "poder_t": 550,
   "ataque_x": "Punishing Storm",
   "poder_x": 350,
-  "efecto": "Opponent uses [○]."
+  "efecto": "Opponent uses ○.",
+  "search": "valkyrimon feral sword laser javelin punishing storm"
  },
  {
   "id": 70,
@@ -1275,7 +1345,8 @@
   "poder_t": 510,
   "ataque_x": "Divine Breaker",
   "poder_x": 420,
-  "efecto": "If opponent's Specialty is *a3, own Attack Power is +200 & HP +200."
+  "efecto": "If opponent's Specialty is 🌑 Darkness, own Attack Power is +200 & HP +200.",
+  "search": "seraphimon seventh heaven rising halo divine breaker"
  },
  {
   "id": 71,
@@ -1293,7 +1364,8 @@
   "poder_t": 610,
   "ataque_x": "Hermit Fog",
   "poder_x": 370,
-  "efecto": "[✗] Counterattack. Attack second."
+  "efecto": "✗ Counterattack. Attack second.",
+  "search": "magnadramon fire tornado apocalypse hermit fog"
  },
  {
   "id": 72,
@@ -1311,7 +1383,8 @@
   "poder_t": 550,
   "ataque_x": "Magnum Clash",
   "poder_x": 360,
-  "efecto": "If own Level is [U], own Attack Power is doubled."
+  "efecto": "If own Level is Ultimate, own Attack Power is doubled.",
+  "search": "aeroveedramon v wing blade twister saber magnum clash"
  },
  {
   "id": 73,
@@ -1329,7 +1402,8 @@
   "poder_t": 480,
   "ataque_x": "Facination",
   "poder_x": 320,
-  "efecto": "If opponent's HP are 1000+, own attack becomes \"Eat-up HP.\""
+  "efecto": "If opponent's HP are 1000+, own attack becomes \"Eat-up HP.\"",
+  "search": "rosemon throny whipping rose spear facination"
  },
  {
   "id": 74,
@@ -1347,7 +1421,8 @@
   "poder_t": 490,
   "ataque_x": "Horn Buster II",
   "poder_x": 250,
-  "efecto": "None"
+  "efecto": "None",
+  "search": "herculeskabuterimon giga scissor claw hyper mega blaster horn buster ii"
  },
  {
   "id": 75,
@@ -1365,7 +1440,8 @@
   "poder_t": 570,
   "ataque_x": "Soul Vanisher",
   "poder_x": 370,
-  "efecto": "If opponent's Specialty is *a3, boost own Attack Power +500."
+  "efecto": "If opponent's Specialty is 🌑 Darkness, boost own Attack Power +500.",
+  "search": "magnaangemon the gate of destiny excalibur soul vanisher"
  },
  {
   "id": 76,
@@ -1383,7 +1459,8 @@
   "poder_t": 500,
   "ataque_x": "Air Field",
   "poder_x": 400,
-  "efecto": "If opponent's Specialty is not *a2, attack second."
+  "efecto": "If opponent's Specialty is not 🌿 Nature, attack second.",
+  "search": "sylphymon top gun dual sonic boom air field"
  },
  {
   "id": 77,
@@ -1401,7 +1478,8 @@
   "poder_t": 520,
   "ataque_x": "Holy Air",
   "poder_x": 330,
-  "efecto": "If opponent's Specialty is *a3, recover own HP by +500."
+  "efecto": "If opponent's Specialty is 🌑 Darkness, recover own HP by +500.",
+  "search": "angewomon celestial arrow heaven's charm holy air"
  },
  {
   "id": 78,
@@ -1419,7 +1497,8 @@
   "poder_t": 340,
   "ataque_x": "Temptation",
   "poder_x": 200,
-  "efecto": "Recover own HP by +200."
+  "efecto": "Recover own HP by +200.",
+  "search": "lillymon flower cannon vicious vine temptation"
  },
  {
   "id": 79,
@@ -1437,7 +1516,8 @@
   "poder_t": 400,
   "ataque_x": "Wild Scratcher",
   "poder_x": 0,
-  "efecto": "None"
+  "efecto": "None",
+  "search": "megakabuterimon horn buster electro shocker wild scratcher"
  },
  {
   "id": 80,
@@ -1455,7 +1535,8 @@
   "poder_t": 430,
   "ataque_x": "Victory Trick",
   "poder_x": 320,
-  "efecto": "Opponent's Support Effect is voided. Own Attack Power is halved."
+  "efecto": "Opponent's Support Effect is voided. Own Attack Power is halved.",
+  "search": "piximon bit bomb fairy tale victory trick"
  },
  {
   "id": 81,
@@ -1473,7 +1554,8 @@
   "poder_t": 360,
   "ataque_x": "Cutting Shoot",
   "poder_x": 200,
-  "efecto": "If own Level is [U], own Attack Power is doubled."
+  "efecto": "If own Level is Ultimate, own Attack Power is doubled.",
+  "search": "veedramon v-nova blast hammer punch cutting shoot"
  },
  {
   "id": 82,
@@ -1491,7 +1573,8 @@
   "poder_t": 200,
   "ataque_x": "Holy Rod",
   "poder_x": 260,
-  "efecto": "If opponent's Specialty is *a3, own Attack Power is tripled."
+  "efecto": "If opponent's Specialty is 🌑 Darkness, own Attack Power is tripled.",
+  "search": "angemon hand of fate omni typhoon holy rod"
  },
  {
   "id": 83,
@@ -1509,7 +1592,8 @@
   "poder_t": 300,
   "ataque_x": "Cat's Eyes",
   "poder_x": 210,
-  "efecto": "If own HP are less than 500, boost own Attack Power +300."
+  "efecto": "If own HP are less than 500, boost own Attack Power +300.",
+  "search": "r-gatomon lightning paw lightning kick cat's eyes"
  },
  {
   "id": 84,
@@ -1527,7 +1611,8 @@
   "poder_t": 250,
   "ataque_x": "Fast Jab",
   "poder_x": 170,
-  "efecto": "Boost own Attack Power +100."
+  "efecto": "Boost own Attack Power +100.",
+  "search": "togemon needle spray coconut punch fast jab"
  },
  {
   "id": 85,
@@ -1545,7 +1630,8 @@
   "poder_t": 280,
   "ataque_x": "Smashing Kick",
   "poder_x": 200,
-  "efecto": "If own Level is lower, boost own Attack Power +500."
+  "efecto": "If own Level is lower, boost own Attack Power +500.",
+  "search": "leomon beast king's fist lion sword smashing kick"
  },
  {
   "id": 86,
@@ -1563,7 +1649,8 @@
   "poder_t": 360,
   "ataque_x": "Quick Thrust",
   "poder_x": 0,
-  "efecto": "None"
+  "efecto": "None",
+  "search": "kabuterimon electro shocker big horn quick thrust"
  },
  {
   "id": 87,
@@ -1581,7 +1668,8 @@
   "poder_t": 200,
   "ataque_x": "Tail Whip",
   "poder_x": 50,
-  "efecto": "Recover own HP by +100. Boost own Attack Power by +100."
+  "efecto": "Recover own HP by +100. Boost own Attack Power by +100.",
+  "search": "airdramon spinning needle wing cutter tail whip"
  },
  {
   "id": 88,
@@ -1599,7 +1687,8 @@
   "poder_t": 210,
   "ataque_x": "Spread Nails",
   "poder_x": 150,
-  "efecto": "If opponent's Specialty is *a3, lower opponent's Attack Power to 0."
+  "efecto": "If opponent's Specialty is 🌑 Darkness, lower opponent's Attack Power to 0.",
+  "search": "unimon aerial attack javelin thrust spread nails"
  },
  {
   "id": 89,
@@ -1617,7 +1706,8 @@
   "poder_t": 350,
   "ataque_x": "Ninja Jujitsu",
   "poder_x": 250,
-  "efecto": "Attack first."
+  "efecto": "Attack first.",
+  "search": "ninjamon ninja knife throw dancing leaves ninja jujitsu"
  },
  {
   "id": 90,
@@ -1635,7 +1725,8 @@
   "poder_t": 400,
   "ataque_x": "Trapping Scissors",
   "poder_x": 0,
-  "efecto": "None"
+  "efecto": "None",
+  "search": "kuwagamon scissor claw power guillotine trapping scissors"
  },
  {
   "id": 91,
@@ -1653,7 +1744,8 @@
   "poder_t": 310,
   "ataque_x": "Screw Claw",
   "poder_x": 280,
-  "efecto": "Boost own Attack Power +200."
+  "efecto": "Boost own Attack Power +200.",
+  "search": "drimogemon iron drill spin bone crusher screw claw"
  },
  {
   "id": 92,
@@ -1671,7 +1763,8 @@
   "poder_t": 270,
   "ataque_x": "Sweet Whisper",
   "poder_x": 100,
-  "efecto": "Change opponent's Specialty to *a2."
+  "efecto": "Change opponent's Specialty to 🌿 Nature.",
+  "search": "vegiemon compost bomber sharp leaf sweet whisper"
  },
  {
   "id": 93,
@@ -1689,7 +1782,8 @@
   "poder_t": 260,
   "ataque_x": "Gangster",
   "poder_x": 150,
-  "efecto": "Lower opponent's Attack Power to 0. Opponent's HP are doubled."
+  "efecto": "Lower opponent's Attack Power to 0. Opponent's HP are doubled.",
+  "search": "kokatorimon frozen fire shot sliding beak gangster"
  },
  {
   "id": 94,
@@ -1707,7 +1801,8 @@
   "poder_t": 250,
   "ataque_x": "Somersault Attack",
   "poder_x": 170,
-  "efecto": "None"
+  "efecto": "None",
+  "search": "yanmamon thunder ray bug swarm somersault attack"
  },
  {
   "id": 95,
@@ -1725,7 +1820,8 @@
   "poder_t": 250,
   "ataque_x": "Jungle Head Butt",
   "poder_x": 180,
-  "efecto": "If own Level is *e3, boost own Attack Power +300."
+  "efecto": "If own Level is Rookie, boost own Attack Power +300.",
+  "search": "j-mojyamon jungle punch jungle bone jungle head butt"
  },
  {
   "id": 96,
@@ -1743,7 +1839,8 @@
   "poder_t": 240,
   "ataque_x": "Invisible Tackle",
   "poder_x": 190,
-  "efecto": "If opponent's Specialty is *a3, lower opponent's Attack Power -200."
+  "efecto": "If opponent's Specialty is 🌑 Darkness, lower opponent's Attack Power -200.",
+  "search": "morishellmon shell pile mind fog invisible tackle"
  },
  {
   "id": 97,
@@ -1761,7 +1858,8 @@
   "poder_t": 220,
   "ataque_x": "Rolling Guard",
   "poder_x": 160,
-  "efecto": "None"
+  "efecto": "None",
+  "search": "tentomon blue blaster double punch rolling guard"
  },
  {
   "id": 98,
@@ -1779,7 +1877,8 @@
   "poder_t": 240,
   "ataque_x": "Root Breaker",
   "poder_x": 160,
-  "efecto": "None"
+  "efecto": "None",
+  "search": "palmon poison ivy plant shock root breaker"
  },
  {
   "id": 99,
@@ -1797,7 +1896,8 @@
   "poder_t": 230,
   "ataque_x": "Sledge Crash",
   "poder_x": 0,
-  "efecto": "Change own Specialty to *a2. Draw 1 Card."
+  "efecto": "Change own Specialty to 🌿 Nature. Draw 1 Card.",
+  "search": "salamon puppy howling petit punch sledge crash"
  },
  {
   "id": 100,
@@ -1815,7 +1915,8 @@
   "poder_t": 240,
   "ataque_x": "Lightning Knife",
   "poder_x": 130,
-  "efecto": "If opponent's Specialty is *a1, boost own Attack Power +300."
+  "efecto": "If opponent's Specialty is ❄️ Ice, boost own Attack Power +300.",
+  "search": "elecmon super thunder strike nine tails lightning knife"
  },
  {
   "id": 101,
@@ -1833,7 +1934,8 @@
   "poder_t": 180,
   "ataque_x": "Earth Shaker",
   "poder_x": 130,
-  "efecto": "If own HP are more than opponent's HP, own Attack Power is doubled."
+  "efecto": "If own HP are more than opponent's HP, own Attack Power is doubled.",
+  "search": "gotsumon rock fist hardest punch earth shaker"
  },
  {
   "id": 102,
@@ -1851,7 +1953,8 @@
   "poder_t": 220,
   "ataque_x": "Speeding Thread",
   "poder_x": 190,
-  "efecto": "Lower both Attack Powers -200."
+  "efecto": "Lower both Attack Powers -200.",
+  "search": "kunemon electric thread poison ride speeding thread"
  },
  {
   "id": 103,
@@ -1869,7 +1972,8 @@
   "poder_t": 680,
   "ataque_x": "Grand Big Bang",
   "poder_x": 0,
-  "efecto": "Own HP are halved. Change own  Specialty to *a3."
+  "efecto": "Own HP are halved. Change own Specialty to 🌑 Darkness.",
+  "search": "apokarimon darkness zone dark evolution grand big bang"
  },
  {
   "id": 104,
@@ -1887,7 +1991,8 @@
   "poder_t": 700,
   "ataque_x": "Z Black Hole",
   "poder_x": 600,
-  "efecto": "Discard 7 Cards  from own Online Deck. Opponent's HP are halved."
+  "efecto": "Discard 7 Cards from own Online Deck. Opponent's HP are halved.",
+  "search": "grankuwagamon x-scissor claw grand darkness z black hole"
  },
  {
   "id": 105,
@@ -1905,7 +2010,8 @@
   "poder_t": 720,
   "ataque_x": "Lost Paradise",
   "poder_x": 0,
-  "efecto": "Own HP become 10. Change opponent's Specialty to *a3."
+  "efecto": "Own HP become 10. Change opponent's Specialty to 🌑 Darkness.",
+  "search": "diaboromon inferno missile tentacle bug lost paradise"
  },
  {
   "id": 106,
@@ -1923,7 +2029,8 @@
   "poder_t": 530,
   "ataque_x": "Chaos Flame",
   "poder_x": 400,
-  "efecto": "None"
+  "efecto": "None",
+  "search": "venommyotismon venom infusion tyrant savage chaos flame"
  },
  {
   "id": 107,
@@ -1941,7 +2048,8 @@
   "poder_t": 500,
   "ataque_x": "Clown's Trick",
   "poder_x": 400,
-  "efecto": "Both players discard all Cards in Hands."
+  "efecto": "Both players discard all Cards in Hands.",
+  "search": "piedmon trump sword finishing sniper clown's trick"
  },
  {
   "id": 108,
@@ -1959,7 +2067,8 @@
   "poder_t": 520,
   "ataque_x": "Catastrophic Day",
   "poder_x": 0,
-  "efecto": "None"
+  "efecto": "None",
+  "search": "machinedramon giga cannon booster claw catastrophic day"
  },
  {
   "id": 109,
@@ -1977,7 +2086,8 @@
   "poder_t": 370,
   "ataque_x": "Virus Shot",
   "poder_x": 180,
-  "efecto": "Discard 5 Cards from own Online Deck. Boost own  Attack Power +400."
+  "efecto": "Discard 5 Cards from own Online Deck. Boost own Attack Power +400.",
+  "search": "infermon hades' grenade cocoon crash virus shot"
  },
  {
   "id": 110,
@@ -1995,7 +2105,8 @@
   "poder_t": 360,
   "ataque_x": "Poison",
   "poder_x": 250,
-  "efecto": "Both players boost Attack Power +200."
+  "efecto": "Both players boost Attack Power +200.",
+  "search": "ladydevimon darkness wave darkness spear poison"
  },
  {
   "id": 111,
@@ -2013,7 +2124,8 @@
   "poder_t": 400,
   "ataque_x": "Bloody Storm",
   "poder_x": 300,
-  "efecto": "Digimon KO'd in battle revives with 500 HP. Battle is still lost."
+  "efecto": "Digimon KO'd in battle revives with 500 HP. Battle is still lost.",
+  "search": "myotismon grisly wing cloud minion bloody storm"
  },
  {
   "id": 112,
@@ -2031,7 +2143,8 @@
   "poder_t": 290,
   "ataque_x": "Ultimate Attack",
   "poder_x": 300,
-  "efecto": "Both players' HP are halved."
+  "efecto": "Both players' HP are halved.",
+  "search": "megadramon darkside attack big mega fire ultimate attack"
  },
  {
   "id": 113,
@@ -2043,13 +2156,14 @@
   "hp": 1700,
   "dp": 50,
   "pp": 0,
-  "ataque_o": "Dark Shot *e2",
+  "ataque_o": "Dark Shot II",
   "poder_o": 960,
   "ataque_t": "Dark Shot",
   "poder_t": 350,
   "ataque_x": "Buffalo Breathe",
   "poder_x": 450,
-  "efecto": "If opponent's Specialty is *a2, opponent discards  all Cards."
+  "efecto": "If opponent's Specialty is 🌿 Nature, opponent discards all Cards.",
+  "search": "skullgreymon dark shot *e2 dark shot buffalo breathe"
  },
  {
   "id": 114,
@@ -2067,7 +2181,8 @@
   "poder_t": 400,
   "ataque_x": "Dark Sentence",
   "poder_x": 300,
-  "efecto": "Discard 7 Cards from own Online Deck, own Attack is \"Eat-up HP.\""
+  "efecto": "Discard 7 Cards from own Online Deck, own Attack is \"Eat-up HP.\"",
+  "search": "phantomon shadow scythe diabolic star dark sentence"
  },
  {
   "id": 115,
@@ -2085,7 +2200,8 @@
   "poder_t": 440,
   "ataque_x": "Nasty Step",
   "poder_x": 200,
-  "efecto": "Own HP become 10. Own Attack Power is  doubled."
+  "efecto": "Own HP become 10. Own Attack Power is doubled.",
+  "search": "warumonzaemon heart break attack bear claw nasty step"
  },
  {
   "id": 116,
@@ -2103,7 +2219,8 @@
   "poder_t": 590,
   "ataque_x": "Weak Slap",
   "poder_x": 150,
-  "efecto": "Own HP are halved. Boost own Attack Power +400."
+  "efecto": "Own HP are halved. Boost own Attack Power +400.",
+  "search": "andromon lightning blade gatling missiles weak slap"
  },
  {
   "id": 117,
@@ -2121,7 +2238,8 @@
   "poder_t": 370,
   "ataque_x": "Hot Squeeze",
   "poder_x": 270,
-  "efecto": "Discard 1 DP Card from own DP Slot. Boost own  Attack Power +200."
+  "efecto": "Discard 1 DP Card from own DP Slot. Boost own Attack Power +200.",
+  "search": "stingmon spiking strike moon shooter hot squeeze"
  },
  {
   "id": 118,
@@ -2139,7 +2257,8 @@
   "poder_t": 370,
   "ataque_x": "Vision of Terror",
   "poder_x": 220,
-  "efecto": "Discard all Cards in own Hand, then draw 2 Cards."
+  "efecto": "Discard all Cards in own Hand, then draw 2 Cards.",
+  "search": "wizardmon thunder ball magic game vision of terror"
  },
  {
   "id": 119,
@@ -2157,7 +2276,8 @@
   "poder_t": 440,
   "ataque_x": "Dark Gale",
   "poder_x": 370,
-  "efecto": "Own Attack becomes [△]."
+  "efecto": "Own Attack becomes △.",
+  "search": "devidramon crimson claw red eye dark gale"
  },
  {
   "id": 120,
@@ -2175,7 +2295,8 @@
   "poder_t": 350,
   "ataque_x": "Dungeon Curse",
   "poder_x": 250,
-  "efecto": "If opponent's Specialty is *a2, own Attack Power is tripled."
+  "efecto": "If opponent's Specialty is 🌿 Nature, own Attack Power is tripled.",
+  "search": "devimon evil wing laser wing dungeon curse"
  },
  {
   "id": 121,
@@ -2193,7 +2314,8 @@
   "poder_t": 360,
   "ataque_x": "Bayonet Lancer",
   "poder_x": 300,
-  "efecto": "Own Attack becomes [✗]."
+  "efecto": "Own Attack becomes ✗.",
+  "search": "tuskmon slamming tusk horn driver bayonet lancer"
  },
  {
   "id": 122,
@@ -2211,7 +2333,8 @@
   "poder_t": 320,
   "ataque_x": "Faint Punch",
   "poder_x": 0,
-  "efecto": "Discard Cards in own DP Slot and multiply Attack Power by number of discards."
+  "efecto": "Discard Cards in own DP Slot and multiply Attack Power by number of discards.",
+  "search": "ogremon pummel whack bone mace faint punch"
  },
  {
   "id": 123,
@@ -2229,7 +2352,8 @@
   "poder_t": 270,
   "ataque_x": "Dark Charm",
   "poder_x": 170,
-  "efecto": "Change own Specialty to *a3."
+  "efecto": "Change own Specialty to 🌑 Darkness.",
+  "search": "bakemon dark claw ghost chop dark charm"
  },
  {
   "id": 124,
@@ -2247,7 +2371,8 @@
   "poder_t": 200,
   "ataque_x": "Red Alert",
   "poder_x": 0,
-  "efecto": "Own HP are halved. Boost own Attack Power +300."
+  "efecto": "Own HP are halved. Boost own Attack Power +300.",
+  "search": "guardromon protect grenade warning laser red alert"
  },
  {
   "id": 125,
@@ -2265,7 +2390,8 @@
   "poder_t": 200,
   "ataque_x": "Frag Bomb",
   "poder_x": 0,
-  "efecto": "Both players boost Attack Power +300."
+  "efecto": "Both players boost Attack Power +300.",
+  "search": "tekkamon electronicblastsword skull stand frag bomb"
  },
  {
   "id": 126,
@@ -2283,7 +2409,8 @@
   "poder_t": 340,
   "ataque_x": "Dark Moonsault",
   "poder_x": 100,
-  "efecto": "Both players use [△]."
+  "efecto": "Both players use △.",
+  "search": "gururumon chaos blaster karate kilo byte dark moonsault"
  },
  {
   "id": 127,
@@ -2301,7 +2428,8 @@
   "poder_t": 310,
   "ataque_x": "Energy Drain",
   "poder_x": 290,
-  "efecto": "Discard 1 Card in  DP Slot. Change opponent's Specialty to *a3."
+  "efecto": "Discard 1 Card in DP Slot. Change opponent's Specialty to 🌑 Darkness.",
+  "search": "soulmon necro magic finishing trance energy drain"
  },
  {
   "id": 128,
@@ -2319,7 +2447,8 @@
   "poder_t": 430,
   "ataque_x": "Damp Cloud",
   "poder_x": 400,
-  "efecto": "Own Attack becomes [○]."
+  "efecto": "Own Attack becomes ○.",
+  "search": "fugamon evil hurricane heavy swing damp cloud"
  },
  {
   "id": 129,
@@ -2337,7 +2466,8 @@
   "poder_t": 150,
   "ataque_x": "Mach Shadow",
   "poder_x": 240,
-  "efecto": "Both players use [✗]."
+  "efecto": "Both players use ✗.",
+  "search": "saberdramon black saber nitro arrow mach shadow"
  },
  {
   "id": 130,
@@ -2355,7 +2485,8 @@
   "poder_t": 440,
   "ataque_x": "Dark Pain",
   "poder_x": 30,
-  "efecto": "Both players use [○]."
+  "efecto": "Both players use ○.",
+  "search": "darkrizamon dark flare snipping fang dark pain"
  },
  {
   "id": 131,
@@ -2373,7 +2504,8 @@
   "poder_t": 410,
   "ataque_x": "Head Harvest",
   "poder_x": 350,
-  "efecto": "Opponent's Attack Power becomes 300."
+  "efecto": "Opponent's Attack Power becomes 300.",
+  "search": "zassomon deadly ivy deadly weed head harvest"
  },
  {
   "id": 132,
@@ -2391,7 +2523,8 @@
   "poder_t": 200,
   "ataque_x": "Butt Smasher",
   "poder_x": 190,
-  "efecto": "If opponent's Specialty is *a2, own Attack Power is doubled."
+  "efecto": "If opponent's Specialty is 🌿 Nature, own Attack Power is doubled.",
+  "search": "demidevimon demi dart evil wisper butt smasher"
  },
  {
   "id": 133,
@@ -2409,7 +2542,8 @@
   "poder_t": 300,
   "ataque_x": "Cat's Eyes",
   "poder_x": 240,
-  "efecto": "If opponent's Level is *ea, opponent's HP are halved."
+  "efecto": "If opponent's Level is Armor, opponent's HP are halved.",
+  "search": "bkgatomon lightning paw lightning kick cat's eyes"
  },
  {
   "id": 134,
@@ -2427,7 +2561,8 @@
   "poder_t": 240,
   "ataque_x": "Dis-Assembler",
   "poder_x": 200,
-  "efecto": "Reduce own Attack Power by -100.  Recover own HP by +200."
+  "efecto": "Reduce own Attack Power by -100. Recover own HP by +200.",
+  "search": "kokuwamon mini scissor claws stun shock dis-assembler"
  },
  {
   "id": 135,
@@ -2445,7 +2580,8 @@
   "poder_t": 200,
   "ataque_x": "Purple Fog",
   "poder_x": 160,
-  "efecto": "Boost own [✗] Attack Power +200. [○] & [△] Attack Power are 0."
+  "efecto": "Boost own ✗ Attack Power +200. ○ & △ Attack Power are 0.",
+  "search": "tsukaimon evil spell fluffy attack purple fog"
  },
  {
   "id": 136,
@@ -2463,7 +2599,8 @@
   "poder_t": 220,
   "ataque_x": "Capturing Net",
   "poder_x": 190,
-  "efecto": "If opponent's Specialty is *a4,  opponent's HP become 100."
+  "efecto": "If opponent's Specialty is ⭐ Rare, opponent's HP become 100.",
+  "search": "dokunemmon worm venom bug shower capturing net"
  },
  {
   "id": 137,
@@ -2481,7 +2618,8 @@
   "poder_t": 240,
   "ataque_x": "Hungry Hand",
   "poder_x": 190,
-  "efecto": "Own Attack becomes \"Eat-up HP.\" Own Attack Power is halved."
+  "efecto": "Own Attack becomes \"Eat-up HP.\" Own Attack Power is halved.",
+  "search": "aruraumon nemesis ivy gloomy dust hungry hand"
  },
  {
   "id": 138,
@@ -2499,7 +2637,8 @@
   "poder_t": 220,
   "ataque_x": "Dancing Bone",
   "poder_x": 100,
-  "efecto": "Opponent's HP are halved. Opponent's Attack Power is doubled."
+  "efecto": "Opponent's HP are halved. Opponent's Attack Power is doubled.",
+  "search": "sharmamon sharma hammer mad twister dancing bone"
  },
  {
   "id": 139,
@@ -2517,7 +2656,8 @@
   "poder_t": 570,
   "ataque_x": "Big Liar",
   "poder_x": 380,
-  "efecto": "Discard 1 of opponent's Cards in DP Slot. Draw 1 Card."
+  "efecto": "Discard 1 of opponent's Cards in DP Slot. Draw 1 Card.",
+  "search": "puppetmon puppet pummel clean sweep big liar"
  },
  {
   "id": 140,
@@ -2535,7 +2675,8 @@
   "poder_t": 600,
   "ataque_x": "Super Star Seeker",
   "poder_x": 380,
-  "efecto": "If opponent's Specialty is *a4, lower opponent's Attack Power to 0."
+  "efecto": "If opponent's Specialty is ⭐ Rare, lower opponent's Attack Power to 0.",
+  "search": "superstarmon comet cluster galactic eyes super star seeker"
  },
  {
   "id": 141,
@@ -2553,7 +2694,8 @@
   "poder_t": 750,
   "ataque_x": "Dark Sonic Boom",
   "poder_x": 0,
-  "efecto": "[○] Counterattack. Attack second."
+  "efecto": "○ Counterattack. Attack second.",
+  "search": "metaletemon banana slip heavymon kick dark sonic boom"
  },
  {
   "id": 142,
@@ -2571,7 +2713,8 @@
   "poder_t": 520,
   "ataque_x": "Super Spirit",
   "poder_x": 300,
-  "efecto": "Recover own HP by +100. Boost own [✗] Attack Power by +100."
+  "efecto": "Recover own HP by +100. Boost own ✗ Attack Power by +100.",
+  "search": "shakkoumon clay bomb wild spirit super spirit"
  },
  {
   "id": 143,
@@ -2589,7 +2732,8 @@
   "poder_t": 560,
   "ataque_x": "Guard Stick",
   "poder_x": 250,
-  "efecto": "If opponent's Specialty is *a3, lower opponent's Attack Power to 0."
+  "efecto": "If opponent's Specialty is 🌑 Darkness, lower opponent's Attack Power to 0.",
+  "search": "jijimon dark noose gentle punch guard stick"
  },
  {
   "id": 144,
@@ -2607,7 +2751,8 @@
   "poder_t": 540,
   "ataque_x": "Stinky Egg",
   "poder_x": 300,
-  "efecto": "Swap own  Specialty with  opponent's Specialty."
+  "efecto": "Swap own Specialty with opponent's Specialty.",
+  "search": "digitamamon nightmare syndromer hyper flashing stinky egg"
  },
  {
   "id": 145,
@@ -2625,7 +2770,8 @@
   "poder_t": 600,
   "ataque_x": "Evil Kiss",
   "poder_x": 200,
-  "efecto": "Opponent's  Specialty becomes the same as own Specialty."
+  "efecto": "Opponent's Specialty becomes the same as own Specialty.",
+  "search": "vademon alien ray mutilator evil kiss"
  },
  {
   "id": 146,
@@ -2643,7 +2789,8 @@
   "poder_t": 520,
   "ataque_x": "Over Run",
   "poder_x": 0,
-  "efecto": "Opponent uses [✗]."
+  "efecto": "Opponent uses ✗.",
+  "search": "giromon big bang boom guillo-chain saw over run"
  },
  {
   "id": 147,
@@ -2661,7 +2808,8 @@
   "poder_t": 500,
   "ataque_x": "Silent Bear Hug",
   "poder_x": 430,
-  "efecto": "Recover own HP by +200. Boost own Attack Power by +100."
+  "efecto": "Recover own HP by +200. Boost own Attack Power by +100.",
+  "search": "monzaemon hearts attack bang bang punch silent bear hug"
  },
  {
   "id": 148,
@@ -2679,7 +2827,8 @@
   "poder_t": 570,
   "ataque_x": "Shaft Spike",
   "poder_x": 280,
-  "efecto": "None"
+  "efecto": "None",
+  "search": "metalmamemon energetic bomb magnetic beam shaft spike"
  },
  {
   "id": 149,
@@ -2697,7 +2846,8 @@
   "poder_t": 650,
   "ataque_x": "Diving Attack",
   "poder_x": 0,
-  "efecto": "None"
+  "efecto": "None",
+  "search": "mamemon smiley bomb one-two punch diving attack"
  },
  {
   "id": 150,
@@ -2715,7 +2865,8 @@
   "poder_t": 530,
   "ataque_x": "Concert Crush",
   "poder_x": 150,
-  "efecto": "Lower opponent's [✗] Attack Power to 0."
+  "efecto": "Lower opponent's ✗ Attack Power to 0.",
+  "search": "etemon dark network monkey kick concert crush"
  },
  {
   "id": 151,
@@ -2733,7 +2884,8 @@
   "poder_t": 240,
   "ataque_x": "Knock Out Beat",
   "poder_x": 130,
-  "efecto": "If opponent has more than 2 Cards in DP Slot, his Attack Power is 0."
+  "efecto": "If opponent has more than 2 Cards in DP Slot, his Attack Power is 0.",
+  "search": "ankylomon tail hammer armored stampede knock out beat"
  },
  {
   "id": 152,
@@ -2751,7 +2903,8 @@
   "poder_t": 370,
   "ataque_x": "Star Seeker",
   "poder_x": 230,
-  "efecto": "If opponent's Specialty is *a3, opponent's Support Effect is voided."
+  "efecto": "If opponent's Specialty is 🌑 Darkness, opponent's Support Effect is voided.",
+  "search": "starmon meteor stream hypnotizer star seeker"
  },
  {
   "id": 153,
@@ -2769,7 +2922,8 @@
   "poder_t": 300,
   "ataque_x": "Intercepting Bomb",
   "poder_x": 0,
-  "efecto": "If opponent used [✗], discard all Cards in  opponent's Hand."
+  "efecto": "If opponent used ✗, discard all Cards in opponent's Hand.",
+  "search": "thundermon thunder volt thunder bomber intercepting bomb"
  },
  {
   "id": 154,
@@ -2787,7 +2941,8 @@
   "poder_t": 200,
   "ataque_x": "Metalic Guard",
   "poder_x": 100,
-  "efecto": "Move the top Card from Offline Pile to Online Deck."
+  "efecto": "Move the top Card from Offline Pile to Online Deck.",
+  "search": "platinumsukamon metal bomber slippery sludge metalic guard"
  },
  {
   "id": 155,
@@ -2805,7 +2960,8 @@
   "poder_t": 150,
   "ataque_x": "Mighty Magic",
   "poder_x": 150,
-  "efecto": "Discard opponent's top DP Card shown in DP Slot."
+  "efecto": "Discard opponent's top DP Card shown in DP Slot.",
+  "search": "shellnumemon shell's attack pouring poop mighty magic"
  },
  {
   "id": 156,
@@ -2823,7 +2979,8 @@
   "poder_t": 270,
   "ataque_x": "Dark Spell",
   "poder_x": 0,
-  "efecto": "Return all Cards in own Hand to Online Deck and Shuffle."
+  "efecto": "Return all Cards in own Hand to Online Deck and Shuffle.",
+  "search": "nanimon power punch exploding punch dark spell"
  },
  {
   "id": 157,
@@ -2841,7 +2998,8 @@
   "poder_t": 250,
   "ataque_x": "Hyper Stink Shot",
   "poder_x": 100,
-  "efecto": "Discard opponent's 2 top DP Cards in his DP Slot."
+  "efecto": "Discard opponent's 2 top DP Cards in his DP Slot.",
+  "search": "numemon party time filth kick hyper stink shot"
  },
  {
   "id": 158,
@@ -2859,7 +3017,8 @@
   "poder_t": 150,
   "ataque_x": "Quick Poop Shot",
   "poder_x": 200,
-  "efecto": "Discard 1 Card from opponent's Hand at random."
+  "efecto": "Discard 1 Card from opponent's Hand at random.",
+  "search": "sukamon poop blast poop punch quick poop shot"
  },
  {
   "id": 159,
@@ -2877,7 +3036,8 @@
   "poder_t": 160,
   "ataque_x": "Gigantic Press",
   "poder_x": 250,
-  "efecto": "Discard 3 Cards from opponent's Online Deck."
+  "efecto": "Discard 3 Cards from opponent's Online Deck.",
+  "search": "rockmon guardian bomb anti-digi beam gigantic press"
  },
  {
   "id": 160,
@@ -2895,7 +3055,8 @@
   "poder_t": 330,
   "ataque_x": "Polka Dots",
   "poder_x": 120,
-  "efecto": "Discard all Cards  in DP Slot. Foe  discards same  number of DP Cards."
+  "efecto": "Discard all Cards in DP Slot. Foe discards same number of DP Cards.",
+  "search": "geremon dirty puddle hyper stink polka dots"
  },
  {
   "id": 161,
@@ -2913,7 +3074,8 @@
   "poder_t": 300,
   "ataque_x": "Fake Special Attack",
   "poder_x": 220,
-  "efecto": "Opponent uses [△]."
+  "efecto": "Opponent uses △.",
+  "search": "nisedrimogemon bogus iron drillspin bogus bone fake special attack"
  },
  {
   "id": 162,
@@ -2931,7 +3093,8 @@
   "poder_t": 250,
   "ataque_x": "Mirage Dance",
   "poder_x": 0,
-  "efecto": "None"
+  "efecto": "None",
+  "search": "shimaunimon striped blaster wild thunder mirage dance"
  },
  {
   "id": 163,
@@ -2949,7 +3112,8 @@
   "poder_t": 360,
   "ataque_x": "Piece of Earth",
   "poder_x": 320,
-  "efecto": "None"
+  "efecto": "None",
+  "search": "mudfrigimon heavy punch mad rocker piece of earth"
  },
  {
   "id": 164,
@@ -2967,7 +3131,8 @@
   "poder_t": 340,
   "ataque_x": "Bottom Cutter",
   "poder_x": 210,
-  "efecto": "Opponent uses [○]. Lower opponent's Attack Power -100."
+  "efecto": "Opponent uses ○. Lower opponent's Attack Power -100.",
+  "search": "sandyanmamon desert storm flying breaker bottom cutter"
  },
  {
   "id": 165,
@@ -2985,7 +3150,8 @@
   "poder_t": 210,
   "ataque_x": "Fancy Star",
   "poder_x": 180,
-  "efecto": "If 1 or less Cards left in own Hand, opponent's Attack Power goes to 0."
+  "efecto": "If 1 or less Cards left in own Hand, opponent's Attack Power goes to 0.",
+  "search": "l-toyagumon toy flame million punches fancy star"
  },
  {
   "id": 166,
@@ -3003,7 +3169,8 @@
   "poder_t": 200,
   "ataque_x": "Crash Device",
   "poder_x": 0,
-  "efecto": "Discard all Cards in DP Slot. Recover HP, number of discards x100."
+  "efecto": "Discard all Cards in DP Slot. Recover HP, number of discards x100.",
+  "search": "hagurumon darkness gear command input crash device"
  },
  {
   "id": 167,
@@ -3021,7 +3188,8 @@
   "poder_t": 130,
   "ataque_x": "Fancy Star",
   "poder_x": 0,
-  "efecto": "Discard 1 Card at random from own  Hand. HP of both   Players are 200."
+  "efecto": "Discard 1 Card at random from own Hand. HP of both Players are 200.",
+  "search": "toyagumon toy flame million punches fancy star"
  },
  {
   "id": 168,
@@ -3039,7 +3207,8 @@
   "poder_t": 220,
   "ataque_x": "Wonder Light",
   "poder_x": 50,
-  "efecto": "Opponent's Support Effect is voided."
+  "efecto": "Opponent's Support Effect is voided.",
+  "search": "clearagumon precious flame dream missile wonder light"
  },
  {
   "id": 169,
@@ -3057,7 +3226,8 @@
   "poder_t": 220,
   "ataque_x": "Assassin Bolt",
   "poder_x": 190,
-  "efecto": "None"
+  "efecto": "None",
+  "search": "vi-elecmon jamming thunder dark tail assassin bolt"
  },
  {
   "id": 170,
@@ -3075,7 +3245,8 @@
   "poder_t": 120,
   "ataque_x": "Colorful Dance",
   "poder_x": 90,
-  "efecto": "Own HP become same as opponent's."
+  "efecto": "Own HP become same as opponent's.",
+  "search": "psychemon colored sparkle glittering horn colorful dance"
  },
  {
   "id": 171,
@@ -3093,7 +3264,8 @@
   "poder_t": 280,
   "ataque_x": "Aqua Tower",
   "poder_x": 190,
-  "efecto": "Opponent's HP become same as own. Own Attack Power becomes 0."
+  "efecto": "Opponent's HP become same as own. Own Attack Power becomes 0.",
+  "search": "modokibetamon electric shock blade fin aqua tower"
  },
  {
   "id": 172,
@@ -3111,7 +3283,8 @@
   "poder_t": 350,
   "ataque_x": "Express Claw",
   "poder_x": 0,
-  "efecto": "Boost own Attack Power +100. Draw 1 Card."
+  "efecto": "Boost own Attack Power +100. Draw 1 Card.",
+  "search": "flamedramon fire rocket knuckle fire express claw"
  },
  {
   "id": 173,
@@ -3129,7 +3302,8 @@
   "poder_t": 300,
   "ataque_x": "Aura Barrier",
   "poder_x": 200,
-  "efecto": "Boost own Attack Power by +100. Draw 1 Card."
+  "efecto": "Boost own Attack Power by +100. Draw 1 Card.",
+  "search": "magnamon plasma shot plasma blast aura barrier"
  },
  {
   "id": 174,
@@ -3147,7 +3321,8 @@
   "poder_t": 450,
   "ataque_x": "White Spell",
   "poder_x": 150,
-  "efecto": "If foe's Specialty is *a3, own Attack Power is Doubled. Draw 1 Card."
+  "efecto": "If foe's Specialty is 🌑 Darkness, own Attack Power is Doubled. Draw 1 Card.",
+  "search": "baronmon dancing meteor pyrokinesis white spell"
  },
  {
   "id": 175,
@@ -3165,7 +3340,8 @@
   "poder_t": 280,
   "ataque_x": "Hopping Kick",
   "poder_x": 200,
-  "efecto": "Boost own Attack Power +100. Draw 1 Card."
+  "efecto": "Boost own Attack Power +100. Draw 1 Card.",
+  "search": "veemon vee head butt boom boom punch hopping kick"
  },
  {
   "id": 176,
@@ -3183,7 +3359,8 @@
   "poder_t": 300,
   "ataque_x": "OXY Homing Missile",
   "poder_x": 200,
-  "efecto": "Discard 2 Cards from opponent's Online Deck. Draw 1 Card."
+  "efecto": "Discard 2 Cards from opponent's Online Deck. Draw 1 Card.",
+  "search": "submarimon submarine attack hydro jet oxy homing missile"
  },
  {
   "id": 177,
@@ -3201,7 +3378,8 @@
   "poder_t": 350,
   "ataque_x": "Cold and Clammy",
   "poder_x": 0,
-  "efecto": "Lower Opponent's Attack Power -100. Draw 1 Card."
+  "efecto": "Lower Opponent's Attack Power -100. Draw 1 Card.",
+  "search": "quetzalmon freezing wave toltec wind cold and clammy"
  },
  {
   "id": 178,
@@ -3219,7 +3397,8 @@
   "poder_t": 300,
   "ataque_x": "Eraser Beam",
   "poder_x": 250,
-  "efecto": "Change own Specialty to *a2. Draw 1 Card."
+  "efecto": "Change own Specialty to 🌿 Nature. Draw 1 Card.",
+  "search": "tylomon torpedo attack heavy anchor eraser beam"
  },
  {
   "id": 179,
@@ -3237,7 +3416,8 @@
   "poder_t": 300,
   "ataque_x": "Evil Gaze",
   "poder_x": 250,
-  "efecto": "Draw 3 Cards."
+  "efecto": "Draw 3 Cards.",
+  "search": "halsemon tempest wing red sun evil gaze"
  },
  {
   "id": 180,
@@ -3255,7 +3435,8 @@
   "poder_t": 300,
   "ataque_x": "Needle Rain",
   "poder_x": 200,
-  "efecto": "If foe's Specialty is *a2, own Attack Power is doubled. Draw 1 Card."
+  "efecto": "If foe's Specialty is 🌿 Nature, own Attack Power is doubled. Draw 1 Card.",
+  "search": "pegasusmon star shower rodeo kick needle rain"
  },
  {
   "id": 181,
@@ -3273,7 +3454,8 @@
   "poder_t": 300,
   "ataque_x": "Queen's Curse",
   "poder_x": 200,
-  "efecto": "Change own Specialty to *a2. Draw 1 Card."
+  "efecto": "Change own Specialty to 🌿 Nature. Draw 1 Card.",
+  "search": "nefertimon rocking stone egyptian fire queen's curse"
  },
  {
   "id": 182,
@@ -3291,7 +3473,8 @@
   "poder_t": 220,
   "ataque_x": "Hawk Claw",
   "poder_x": 0,
-  "efecto": "Draw 3 Cards."
+  "efecto": "Draw 3 Cards.",
+  "search": "hawkmon hawk beam pecking beak hawk claw"
  },
  {
   "id": 183,
@@ -3309,7 +3492,8 @@
   "poder_t": 160,
   "ataque_x": "Intercepting AirShot",
   "poder_x": 0,
-  "efecto": "If foe's Specialty is *a3, own Attack Power is doubled. Draw 1 Card."
+  "efecto": "If foe's Specialty is 🌑 Darkness, own Attack Power is doubled. Draw 1 Card.",
+  "search": "patamon boom bubble pretty attack intercepting airshot"
  },
  {
   "id": 184,
@@ -3327,7 +3511,8 @@
   "poder_t": 200,
   "ataque_x": "Cat's Eyes",
   "poder_x": 0,
-  "efecto": "Change own Specialty to *a2. Draw 1 Card."
+  "efecto": "Change own Specialty to 🌿 Nature. Draw 1 Card.",
+  "search": "gatomon lightning paw lightning kick cat's eyes"
  },
  {
   "id": 185,
@@ -3345,7 +3530,8 @@
   "poder_t": 300,
   "ataque_x": "Lightning Blade",
   "poder_x": 400,
-  "efecto": "Boost own Attack Power by +100. Draw 1 Card."
+  "efecto": "Boost own Attack Power by +100. Draw 1 Card.",
+  "search": "raidramon lightning blast electric byte lightning blade"
  },
  {
   "id": 186,
@@ -3363,7 +3549,8 @@
   "poder_t": 350,
   "ataque_x": "Psychic Wave",
   "poder_x": 150,
-  "efecto": "Lower Opponent's Attack Power -100. Draw 1 Card."
+  "efecto": "Lower Opponent's Attack Power -100. Draw 1 Card.",
+  "search": "shadramon flare buster serrated screw psychic wave"
  },
  {
   "id": 187,
@@ -3381,7 +3568,8 @@
   "poder_t": 250,
   "ataque_x": "Random Roll",
   "poder_x": 170,
-  "efecto": "Lower Opponent's  Attack Power -100. Draw 1 Card."
+  "efecto": "Lower Opponent's Attack Power -100. Draw 1 Card.",
+  "search": "wormmon sticky net silk thread random roll"
  },
  {
   "id": 188,
@@ -3399,7 +3587,8 @@
   "poder_t": 350,
   "ataque_x": "Jumping Drill",
   "poder_x": 250,
-  "efecto": "Draw 3 Cards."
+  "efecto": "Draw 3 Cards.",
+  "search": "shurimon double stars burning chili pepper jumping drill"
  },
  {
   "id": 189,
@@ -3417,7 +3606,8 @@
   "poder_t": 400,
   "ataque_x": "Titanic Drill",
   "poder_x": 400,
-  "efecto": "Discard 2 Cards from opponent's Online Deck. Draw 1 Card."
+  "efecto": "Discard 2 Cards from opponent's Online Deck. Draw 1 Card.",
+  "search": "digmon gold rush powerful cracker titanic drill"
  },
  {
   "id": 190,
@@ -3435,7 +3625,8 @@
   "poder_t": 240,
   "ataque_x": "Hard Brick",
   "poder_x": 190,
-  "efecto": "Discard 2 Cards from opponent's Online Deck. Draw 1 Card."
+  "efecto": "Discard 2 Cards from opponent's Online Deck. Draw 1 Card.",
+  "search": "armadillomon diamond shell beat blaster hard brick"
  },
  {
   "id": 191,
@@ -3453,7 +3644,8 @@
   "poder_t": 0,
   "ataque_x": "",
   "poder_x": 0,
-  "efecto": "vil's Chip"
+  "efecto": "vil's Chip",
+  "search": "golden banana   "
  },
  {
   "id": 192,
@@ -3471,7 +3663,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Discard 1 Card from own Hand. Boost both players' Attack Power +600."
+  "efecto": "Discard 1 Card from own Hand. Boost both players' Attack Power +600.",
+  "search": "devil's chip   "
  },
  {
   "id": 193,
@@ -3489,7 +3682,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "If own Level is below opponent's, opponent's Attack Power becomes 0."
+  "efecto": "If own Level is below opponent's, opponent's Attack Power becomes 0.",
+  "search": "whistle   "
  },
  {
   "id": 194,
@@ -3507,7 +3701,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Discard 7 Cards from Online Deck. Own Attack Power is same as own HP."
+  "efecto": "Discard 7 Cards from Online Deck. Own Attack Power is same as own HP.",
+  "search": "giga hand   "
  },
  {
   "id": 195,
@@ -3525,7 +3720,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Own HP are halved. Opponent's Attack Power becomes 0."
+  "efecto": "Own HP are halved. Opponent's Attack Power becomes 0.",
+  "search": "metallic banana   "
  },
  {
   "id": 196,
@@ -3543,7 +3739,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "If opponent's HP are more than 1000, opponent's HP are halved."
+  "efecto": "If opponent's HP are more than 1000, opponent's HP are halved.",
+  "search": "shining mane   "
  },
  {
   "id": 197,
@@ -3561,7 +3758,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Discard 7 Cards from own Online Deck. Recover own  HP by +1000."
+  "efecto": "Discard 7 Cards from own Online Deck. Recover own HP by +1000.",
+  "search": "mega rec. floppy   "
  },
  {
   "id": 198,
@@ -3579,7 +3777,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Discard 7 Cards from own Online Deck. Boost own  Attack Power +500."
+  "efecto": "Discard 7 Cards from own Online Deck. Boost own Attack Power +500.",
+  "search": "mega attack chip   "
  },
  {
   "id": 199,
@@ -3597,7 +3796,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "If opponent's HP is less than own, boost own Attack Power +400."
+  "efecto": "If opponent's HP is less than own, boost own Attack Power +400.",
+  "search": "dark lord's cape   "
  },
  {
   "id": 200,
@@ -3615,7 +3815,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "None"
+  "efecto": "None",
+  "search": "fake sevens   "
  },
  {
   "id": 201,
@@ -3633,7 +3834,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "If both players use same Attack, discard all Cards in foe's Hand."
+  "efecto": "If both players use same Attack, discard all Cards in foe's Hand.",
+  "search": "net worm   "
  },
  {
   "id": 202,
@@ -3651,7 +3853,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Discard all Cards  in own Hand. Own Attack  Power is doubled."
+  "efecto": "Discard all Cards in own Hand. Own Attack Power is doubled.",
+  "search": "missile pod   "
  },
  {
   "id": 203,
@@ -3669,7 +3872,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Both players'  Attack Power  becomes 0."
+  "efecto": "Both players' Attack Power becomes 0.",
+  "search": "shogun's order   "
  },
  {
   "id": 204,
@@ -3687,7 +3891,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Attack first. Boost own Attack  Power +100."
+  "efecto": "Attack first. Boost own Attack Power +100.",
+  "search": "beetle diamond   "
  },
  {
   "id": 205,
@@ -3705,7 +3910,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Own attack becomes \"Eat-up HP.\""
+  "efecto": "Own attack becomes \"Eat-up HP.\"",
+  "search": "dark bone   "
  },
  {
   "id": 206,
@@ -3723,7 +3929,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "If own Specialty is *a0, boost own Attack Power +100, recover HP +200."
+  "efecto": "If own Specialty is 🔥 Fire, boost own Attack Power +100, recover HP +200.",
+  "search": "red digivice   "
  },
  {
   "id": 207,
@@ -3741,7 +3948,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "If own Specialty is *a1, boost own Attack Power +100, recover HP +200."
+  "efecto": "If own Specialty is ❄️ Ice, boost own Attack Power +100, recover HP +200.",
+  "search": "blue digivice   "
  },
  {
   "id": 208,
@@ -3759,7 +3967,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "If own Specialty is *a2, boost own Attack Power +100, recover HP +200."
+  "efecto": "If own Specialty is 🌿 Nature, boost own Attack Power +100, recover HP +200.",
+  "search": "green digivice   "
  },
  {
   "id": 209,
@@ -3777,7 +3986,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "If own Specialty is *a3, boost own Attack Power +100, recover HP +200."
+  "efecto": "If own Specialty is 🌑 Darkness, boost own Attack Power +100, recover HP +200.",
+  "search": "black digivice   "
  },
  {
   "id": 210,
@@ -3795,7 +4005,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "If own Specialty is *a4, boost own Attack Power +100, recover HP +200."
+  "efecto": "If own Specialty is ⭐ Rare, boost own Attack Power +100, recover HP +200.",
+  "search": "yellow digivice   "
  },
  {
   "id": 211,
@@ -3813,7 +4024,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "If Specialties are same, boost own Attack Power +200, recover HP +400."
+  "efecto": "If Specialties are same, boost own Attack Power +200, recover HP +400.",
+  "search": "pink digivice   "
  },
  {
   "id": 212,
@@ -3831,7 +4043,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Discard 7 Cards from both players' Online Decks."
+  "efecto": "Discard 7 Cards from both players' Online Decks.",
+  "search": "another dimension   "
  },
  {
   "id": 213,
@@ -3849,7 +4062,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "If both Attacks are same, discard 7 Cards from foe's Online Deck."
+  "efecto": "If both Attacks are same, discard 7 Cards from foe's Online Deck.",
+  "search": "uninstall   "
  },
  {
   "id": 214,
@@ -3867,7 +4081,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Discard 1 Card in own DP Slot.  Discard all foe's Cards in DP Slot."
+  "efecto": "Discard 1 Card in own DP Slot. Discard all foe's Cards in DP Slot.",
+  "search": "evil program   "
  },
  {
   "id": 215,
@@ -3885,7 +4100,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Both players' attacks become [○].  Boost own [○] Attack Power +100."
+  "efecto": "Both players' attacks become ○. Boost own ○ Attack Power +100.",
+  "search": "coliseum   "
  },
  {
   "id": 216,
@@ -3903,7 +4119,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Change opponent's Specialty to *a0. Draw 1 Card from  own Online Deck."
+  "efecto": "Change opponent's Specialty to 🔥 Fire. Draw 1 Card from own Online Deck.",
+  "search": "fire altar   "
  },
  {
   "id": 217,
@@ -3921,7 +4138,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Change opponent's Specialty to *a1. Draw 1 Card from  own Online Deck."
+  "efecto": "Change opponent's Specialty to ❄️ Ice. Draw 1 Card from own Online Deck.",
+  "search": "ice altar   "
  },
  {
   "id": 218,
@@ -3939,7 +4157,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Change opponent's Specialty to *a2. Draw 1 Card from  own Online Deck."
+  "efecto": "Change opponent's Specialty to 🌿 Nature. Draw 1 Card from own Online Deck.",
+  "search": "nature altar   "
  },
  {
   "id": 219,
@@ -3957,7 +4176,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Change opponent's Specialty to *a3. Draw 1 Card from  own Online Deck."
+  "efecto": "Change opponent's Specialty to 🌑 Darkness. Draw 1 Card from own Online Deck.",
+  "search": "darkness altar   "
  },
  {
   "id": 220,
@@ -3975,7 +4195,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Change opponent's Specialty to *a4. Draw 1 Card from  own Online Deck."
+  "efecto": "Change opponent's Specialty to ⭐ Rare. Draw 1 Card from own Online Deck.",
+  "search": "rare altar   "
  },
  {
   "id": 221,
@@ -3993,12 +4214,13 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "If own HP are less than foe's  HP, recover own HP by +700."
+  "efecto": "If own HP are less than foe's HP, recover own HP by +700.",
+  "search": "sup. rec. floppy   "
  },
  {
   "id": 222,
   "imagen": "222_Mega_Def_Disk_b0.png",
-  "nombre": "Mega Def. Disk *b0",
+  "nombre": "Mega Def. Disk ○",
   "tipo": "Opción",
   "nivel": "",
   "especialidad": "",
@@ -4011,12 +4233,13 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Opponent's [○] Attack Power goes to 0. Recover own HP by +100."
+  "efecto": "Opponent's ○ Attack Power goes to 0. Recover own HP by +100.",
+  "search": "mega def. disk *b0   "
  },
  {
   "id": 223,
   "imagen": "223_Mega_Def_Disk_b1.png",
-  "nombre": "Mega Def. Disk *b1",
+  "nombre": "Mega Def. Disk △",
   "tipo": "Opción",
   "nivel": "",
   "especialidad": "",
@@ -4029,12 +4252,13 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Opponent's [△] Attack Power goes to 0. Recover own HP by +100."
+  "efecto": "Opponent's △ Attack Power goes to 0. Recover own HP by +100.",
+  "search": "mega def. disk *b1   "
  },
  {
   "id": 224,
   "imagen": "224_Mega_Def_Disk_b2.png",
-  "nombre": "Mega Def. Disk *b2",
+  "nombre": "Mega Def. Disk ✗",
   "tipo": "Opción",
   "nivel": "",
   "especialidad": "",
@@ -4047,7 +4271,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Opponent's [✗] Attack Power goes to 0. Recover own HP by +100."
+  "efecto": "Opponent's ✗ Attack Power goes to 0. Recover own HP by +100.",
+  "search": "mega def. disk *b2   "
  },
  {
   "id": 225,
@@ -4065,7 +4290,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Opponent discards 2 Cards from his Online Deck and 1 Card from Hand."
+  "efecto": "Opponent discards 2 Cards from his Online Deck and 1 Card from Hand.",
+  "search": "heap of junk   "
  },
  {
   "id": 226,
@@ -4083,7 +4309,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Own Attack Power becomes 0. Opponent's HP are halved."
+  "efecto": "Own Attack Power becomes 0. Opponent's HP are halved.",
+  "search": "beam gun   "
  },
  {
   "id": 227,
@@ -4101,7 +4328,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Make own HP 10. Own Attack Power is tripled."
+  "efecto": "Make own HP 10. Own Attack Power is tripled.",
+  "search": "chain saw   "
  },
  {
   "id": 228,
@@ -4119,7 +4347,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Discard own Hand. Multiply own Attack Power by number of discarded Cards."
+  "efecto": "Discard own Hand. Multiply own Attack Power by number of discarded Cards.",
+  "search": "metal parts   "
  },
  {
   "id": 229,
@@ -4137,7 +4366,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Discard own DP Slot Cards. Multiply own Attack Power by number of discards."
+  "efecto": "Discard own DP Slot Cards. Multiply own Attack Power by number of discards.",
+  "search": "metal armor   "
  },
  {
   "id": 230,
@@ -4155,7 +4385,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Own Attack Power matches own HP, then own HP are halved."
+  "efecto": "Own Attack Power matches own HP, then own HP are halved.",
+  "search": "mega hand   "
  },
  {
   "id": 231,
@@ -4173,7 +4404,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "If own Level is *e3, boost own Attack Power +400."
+  "efecto": "If own Level is Rookie, boost own Attack Power +400.",
+  "search": "level balancer   "
  },
  {
   "id": 232,
@@ -4191,7 +4423,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "If own Level is [C], boost own Attack Power +400."
+  "efecto": "If own Level is Champion, boost own Attack Power +400.",
+  "search": "level manager   "
  },
  {
   "id": 233,
@@ -4209,7 +4442,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "If own Level is [U], boost own Attack Power +400."
+  "efecto": "If own Level is Ultimate, boost own Attack Power +400.",
+  "search": "level booster   "
  },
  {
   "id": 234,
@@ -4227,7 +4461,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "If opponent is Level *ea, his Atk Pwr becomes 0 and own Atk Pwr is doubled."
+  "efecto": "If opponent is Level Armor, his Atk Pwr becomes 0 and own Atk Pwr is doubled.",
+  "search": "armor clash   "
  },
  {
   "id": 235,
@@ -4245,7 +4480,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "If opponent is Level [U], his Atk Pwr becomes 0 and own Atk Pwr is doubled."
+  "efecto": "If opponent is Level Ultimate, his Atk Pwr becomes 0 and own Atk Pwr is doubled.",
+  "search": "silver ball   "
  },
  {
   "id": 236,
@@ -4263,7 +4499,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "If foe's Specialty is *a0 or *a1, his Attack Power goes to 0."
+  "efecto": "If foe's Specialty is 🔥 Fire or ❄️ Ice, his Attack Power goes to 0.",
+  "search": "coral charm   "
  },
  {
   "id": 237,
@@ -4281,7 +4518,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "If foe's Specialty is *a2 or *a3, his Attack Power goes to 0."
+  "efecto": "If foe's Specialty is 🌿 Nature or 🌑 Darkness, his Attack Power goes to 0.",
+  "search": "patch of love   "
  },
  {
   "id": 238,
@@ -4299,7 +4537,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Change both  players' Specialties  to *a4."
+  "efecto": "Change both players' Specialties to ⭐ Rare.",
+  "search": "mystery egg   "
  },
  {
   "id": 239,
@@ -4317,7 +4556,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "KO'd Digimon revives with  1000 HP. Battle is still lost."
+  "efecto": "KO'd Digimon revives with 1000 HP. Battle is still lost.",
+  "search": "miracle ruby   "
  },
  {
   "id": 240,
@@ -4335,7 +4575,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "If both Attacks are same, own  Attack Power is  tripled."
+  "efecto": "If both Attacks are same, own Attack Power is tripled.",
+  "search": "cyber parts   "
  },
  {
   "id": 241,
@@ -4353,7 +4594,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "If both players use same attack, opponent's Attack Power becomes 0."
+  "efecto": "If both players use same attack, opponent's Attack Power becomes 0.",
+  "search": "liquid crystal   "
  },
  {
   "id": 242,
@@ -4371,7 +4613,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "If both players use same Attack, recover own HP +700."
+  "efecto": "If both players use same Attack, recover own HP +700.",
+  "search": "deluxe mushroom   "
  },
  {
   "id": 243,
@@ -4389,7 +4632,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "If both Attacks are different, recover own HP by +500."
+  "efecto": "If both Attacks are different, recover own HP by +500.",
+  "search": "lucky mushroom   "
  },
  {
   "id": 244,
@@ -4407,7 +4651,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Recover own HP  by +500. Recover foe's HP by +200."
+  "efecto": "Recover own HP by +500. Recover foe's HP by +200.",
+  "search": "premium steak   "
  },
  {
   "id": 245,
@@ -4425,7 +4670,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "If both Attacks are different, own Attack Power is doubled."
+  "efecto": "If both Attacks are different, own Attack Power is doubled.",
+  "search": "short lance   "
  },
  {
   "id": 246,
@@ -4443,7 +4689,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Own Attack Power is halved. Recover own HP by +500."
+  "efecto": "Own Attack Power is halved. Recover own HP by +500.",
+  "search": "med. rec. floppy   "
  },
  {
   "id": 247,
@@ -4461,7 +4708,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Move top 3 Cards from Offline Pile to Online Deck and shuffle."
+  "efecto": "Move top 3 Cards from Offline Pile to Online Deck and shuffle.",
+  "search": "digimon analyzer   "
  },
  {
   "id": 248,
@@ -4479,7 +4727,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Draw until there are 4 Cards in own Hand. Recover own HP by +100."
+  "efecto": "Draw until there are 4 Cards in own Hand. Recover own HP by +100.",
+  "search": "training manual   "
  },
  {
   "id": 249,
@@ -4497,7 +4746,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "If opponent uses [○], attack first and boost own Attack Power +500."
+  "efecto": "If opponent uses ○, attack first and boost own Attack Power +500.",
+  "search": "circle hitter   "
  },
  {
   "id": 250,
@@ -4515,7 +4765,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "If opponent uses [△], attack first and boost own Attack Power +500."
+  "efecto": "If opponent uses △, attack first and boost own Attack Power +500.",
+  "search": "triangle hitter   "
  },
  {
   "id": 251,
@@ -4533,7 +4784,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "If opponent uses [✗], attack first and boost own Attack Power +500."
+  "efecto": "If opponent uses ✗, attack first and boost own Attack Power +500.",
+  "search": "cross hitter   "
  },
  {
   "id": 252,
@@ -4551,7 +4803,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Opponent discards 2 Cards at random from his Hand."
+  "efecto": "Opponent discards 2 Cards at random from his Hand.",
+  "search": "suka's curse   "
  },
  {
   "id": 253,
@@ -4569,7 +4822,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Opponent's Support and Option Effects are voided."
+  "efecto": "Opponent's Support and Option Effects are voided.",
+  "search": "cherrymon's mist   "
  },
  {
   "id": 254,
@@ -4587,7 +4841,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "If own Level is lower, switch HP with opponent."
+  "efecto": "If own Level is lower, switch HP with opponent.",
+  "search": "hacking   "
  },
  {
   "id": 255,
@@ -4605,7 +4860,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Opponent discards 4 top Cards from Online Deck."
+  "efecto": "Opponent discards 4 top Cards from Online Deck.",
+  "search": "digimon grave   "
  },
  {
   "id": 256,
@@ -4623,7 +4879,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Own Attack Power, HP, and Specialty become same as the opponent's."
+  "efecto": "Own Attack Power, HP, and Specialty become same as the opponent's.",
+  "search": "data copy   "
  },
  {
   "id": 257,
@@ -4641,7 +4898,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Pick Partner Card from own Online Deck at random and put in own Hand."
+  "efecto": "Pick Partner Card from own Online Deck at random and put in own Hand.",
+  "search": "partner finder   "
  },
  {
   "id": 258,
@@ -4659,7 +4917,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Change own Specialty to *a0. Boost own Attack Power +200."
+  "efecto": "Change own Specialty to 🔥 Fire. Boost own Attack Power +200.",
+  "search": "fire spot   "
  },
  {
   "id": 259,
@@ -4677,7 +4936,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Change own Specialty to *a1. Recover own HP  by +200."
+  "efecto": "Change own Specialty to ❄️ Ice. Recover own HP by +200.",
+  "search": "ice crystal   "
  },
  {
   "id": 260,
@@ -4695,7 +4955,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Change own Specialty to *a2. Attack first."
+  "efecto": "Change own Specialty to 🌿 Nature. Attack first.",
+  "search": "earth charm   "
  },
  {
   "id": 261,
@@ -4713,7 +4974,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Change own Specialty to *a3. Both players' HP are halved."
+  "efecto": "Change own Specialty to 🌑 Darkness. Both players' HP are halved.",
+  "search": "black gear   "
  },
  {
   "id": 262,
@@ -4731,7 +4993,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Change own Specialty to *a4. Opponent discards 1 Card at random."
+  "efecto": "Change own Specialty to ⭐ Rare. Opponent discards 1 Card at random.",
+  "search": "stuffed animal   "
  },
  {
   "id": 263,
@@ -4749,7 +5012,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Opponent's Attack changes from [○] to [△], [△] to [✗] or [✗] to [○]."
+  "efecto": "Opponent's Attack changes from ○ to △, △ to ✗ or ✗ to ○.",
+  "search": "disrupt ray   "
  },
  {
   "id": 264,
@@ -4767,7 +5031,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Boost own Attack Power +300."
+  "efecto": "Boost own Attack Power +300.",
+  "search": "attack chip   "
  },
  {
   "id": 265,
@@ -4785,7 +5050,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Randomly discard 1 Card from own Hand. Opponent's Attack Power is 0."
+  "efecto": "Randomly discard 1 Card from own Hand. Opponent's Attack Power is 0.",
+  "search": "high speed disk   "
  },
  {
   "id": 266,
@@ -4803,12 +5069,13 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Recover own HP by +300."
+  "efecto": "Recover own HP by +300.",
+  "search": "recovery floppy   "
  },
  {
   "id": 267,
   "imagen": "267_Attack_Disk_b0.png",
-  "nombre": "Attack Disk *b0",
+  "nombre": "Attack Disk ○",
   "tipo": "Opción",
   "nivel": "",
   "especialidad": "",
@@ -4821,12 +5088,13 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Own [○] Attack Power is doubled."
+  "efecto": "Own ○ Attack Power is doubled.",
+  "search": "attack disk *b0   "
  },
  {
   "id": 268,
   "imagen": "268_Attack_Disk_b1.png",
-  "nombre": "Attack Disk *b1",
+  "nombre": "Attack Disk △",
   "tipo": "Opción",
   "nivel": "",
   "especialidad": "",
@@ -4839,12 +5107,13 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Own [△] Attack Power is doubled."
+  "efecto": "Own △ Attack Power is doubled.",
+  "search": "attack disk *b1   "
  },
  {
   "id": 269,
   "imagen": "269_Attack_Disk_b2.png",
-  "nombre": "Attack Disk *b2",
+  "nombre": "Attack Disk ✗",
   "tipo": "Opción",
   "nivel": "",
   "especialidad": "",
@@ -4857,12 +5126,13 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Own [✗] Attack Power is doubled."
+  "efecto": "Own ✗ Attack Power is doubled.",
+  "search": "attack disk *b2   "
  },
  {
   "id": 270,
   "imagen": "270_Defense_Disk_b0.png",
-  "nombre": "Defense Disk *b0",
+  "nombre": "Defense Disk ○",
   "tipo": "Opción",
   "nivel": "",
   "especialidad": "",
@@ -4875,12 +5145,13 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Opponent's [○] Attack Power is 0."
+  "efecto": "Opponent's ○ Attack Power is 0.",
+  "search": "defense disk *b0   "
  },
  {
   "id": 271,
   "imagen": "271_Defense_Disk_b1.png",
-  "nombre": "Defense Disk *b1",
+  "nombre": "Defense Disk △",
   "tipo": "Opción",
   "nivel": "",
   "especialidad": "",
@@ -4893,12 +5164,13 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Opponent's [△] Attack Power is 0."
+  "efecto": "Opponent's △ Attack Power is 0.",
+  "search": "defense disk *b1   "
  },
  {
   "id": 272,
   "imagen": "272_Defense_Disk_b2.png",
-  "nombre": "Defense Disk *b2",
+  "nombre": "Defense Disk ✗",
   "tipo": "Opción",
   "nivel": "",
   "especialidad": "",
@@ -4911,7 +5183,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Opponent's [✗] Attack Power is 0."
+  "efecto": "Opponent's ✗ Attack Power is 0.",
+  "search": "defense disk *b2   "
  },
  {
   "id": 273,
@@ -4929,7 +5202,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Boost own Attack Power +100."
+  "efecto": "Boost own Attack Power +100.",
+  "search": "digi-garnet   "
  },
  {
   "id": 274,
@@ -4947,7 +5221,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Recover own HP by +100."
+  "efecto": "Recover own HP by +100.",
+  "search": "digi-amethyst   "
  },
  {
   "id": 275,
@@ -4965,7 +5240,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "KO'd Digimon revives with 100 HP. Battle is still lost."
+  "efecto": "KO'd Digimon revives with 100 HP. Battle is still lost.",
+  "search": "digi-aquamarine   "
  },
  {
   "id": 276,
@@ -4983,7 +5259,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Draw 2 Cards from Online Deck."
+  "efecto": "Draw 2 Cards from Online Deck.",
+  "search": "digi-diamond   "
  },
  {
   "id": 277,
@@ -5001,7 +5278,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Change own Specialty to *a2."
+  "efecto": "Change own Specialty to 🌿 Nature.",
+  "search": "digi-emerald   "
  },
  {
   "id": 278,
@@ -5019,7 +5297,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Change own Specialty to *a4."
+  "efecto": "Change own Specialty to ⭐ Rare.",
+  "search": "digi-pearl   "
  },
  {
   "id": 279,
@@ -5037,7 +5316,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Change own Specialty to *a0."
+  "efecto": "Change own Specialty to 🔥 Fire.",
+  "search": "digi-ruby   "
  },
  {
   "id": 280,
@@ -5055,7 +5335,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Change own Specialty to *a3."
+  "efecto": "Change own Specialty to 🌑 Darkness.",
+  "search": "digi-sardnyx   "
  },
  {
   "id": 281,
@@ -5073,7 +5354,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Change own Specialty to *a1."
+  "efecto": "Change own Specialty to ❄️ Ice.",
+  "search": "digi-sapphire   "
  },
  {
   "id": 282,
@@ -5091,7 +5373,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Own Attack becomes [○]."
+  "efecto": "Own Attack becomes ○.",
+  "search": "digi-opal   "
  },
  {
   "id": 283,
@@ -5109,7 +5392,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Own Attack becomes [△]."
+  "efecto": "Own Attack becomes △.",
+  "search": "digi-topaz   "
  },
  {
   "id": 284,
@@ -5127,7 +5411,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Own Attack becomes [✗]."
+  "efecto": "Own Attack becomes ✗.",
+  "search": "digi-turquoise   "
  },
  {
   "id": 285,
@@ -5145,7 +5430,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Own Attack Power is tripled."
+  "efecto": "Own Attack Power is tripled.",
+  "search": "wild sevens   "
  },
  {
   "id": 286,
@@ -5163,7 +5449,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Recover own HP by +1000."
+  "efecto": "Recover own HP by +1000.",
+  "search": "holy sevens   "
  },
  {
   "id": 287,
@@ -5181,7 +5468,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "If opponent's HP are lower than own, opponent's HP become 10."
+  "efecto": "If opponent's HP are lower than own, opponent's HP become 10.",
+  "search": "dark sevens   "
  },
  {
   "id": 288,
@@ -5199,7 +5487,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Own Attack Power is boosted by the number of own HP."
+  "efecto": "Own Attack Power is boosted by the number of own HP.",
+  "search": "grand sevens   "
  },
  {
   "id": 289,
@@ -5217,7 +5506,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Opponent's Support and Option Effects are voided. His Attack Power is 0."
+  "efecto": "Opponent's Support and Option Effects are voided. His Attack Power is 0.",
+  "search": "mystic sevens   "
  },
  {
   "id": 290,
@@ -5235,7 +5525,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Attack first. Own attack becomes \"Eat-up HP.\" Boost Attack Power +200."
+  "efecto": "Attack first. Own attack becomes \"Eat-up HP.\" Boost Attack Power +200.",
+  "search": "speed sevens   "
  },
  {
   "id": 291,
@@ -5253,7 +5544,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Move top 10 Cards from Offline Pile to Online Deck, then shuffle."
+  "efecto": "Move top 10 Cards from Offline Pile to Online Deck, then shuffle.",
+  "search": "reverse sevens   "
  },
  {
   "id": 292,
@@ -5271,7 +5563,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Opponent discards his Hand and all Cards in his DP Slot."
+  "efecto": "Opponent discards his Hand and all Cards in his DP Slot.",
+  "search": "rosemon's lure   "
  },
  {
   "id": 293,
@@ -5289,7 +5582,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Can digivolve regardless of own  Specialty, Level, or Digivolve Pts."
+  "efecto": "Can digivolve regardless of own Specialty, Level, or Digivolve Pts.",
+  "search": "download digivolve   "
  },
  {
   "id": 294,
@@ -5307,7 +5601,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Digivolve a Level *ea Digimon to  [C] or [U].  (DP are needed.)"
+  "efecto": "Digivolve a Level Armor Digimon to Champion or Ultimate. (DP are needed.)",
+  "search": "armorcrush digivolve   "
  },
  {
   "id": 295,
@@ -5325,7 +5620,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Can digivolve regardless of own Specialty by adding DP +20."
+  "efecto": "Can digivolve regardless of own Specialty by adding DP +20.",
+  "search": "special digivolve   "
  },
  {
   "id": 296,
@@ -5343,7 +5639,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Can digivolve Digimon at same  Level. (Need DP)  (Ignore Specialty)"
+  "efecto": "Can digivolve Digimon at same Level. (Need DP) (Ignore Specialty)",
+  "search": "mutant digivolve   "
  },
  {
   "id": 297,
@@ -5361,7 +5658,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Can digivolve from *e3 to [U]. (DP are needed.)"
+  "efecto": "Can digivolve from Rookie to Ultimate. (DP are needed.)",
+  "search": "warp digivolve   "
  },
  {
   "id": 298,
@@ -5379,7 +5677,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Downgrade a Level *ea Digimon to Level *e3."
+  "efecto": "Downgrade a Level Armor Digimon to Level Rookie.",
+  "search": "de-armor digivolve   "
  },
  {
   "id": 299,
@@ -5397,7 +5696,8 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Can disregard DP in digivolving. (Not possible in Abnormal states)"
+  "efecto": "Can disregard DP in digivolving. (Not possible in Abnormal states)",
+  "search": "speed digivolve   "
  },
  {
   "id": 300,
@@ -5415,6 +5715,7 @@
   "poder_t": null,
   "ataque_x": "",
   "poder_x": null,
-  "efecto": "Downgrade own digivolution by 1 Level. HP double when successful."
+  "efecto": "Downgrade own digivolution by 1 Level. HP double when successful.",
+  "search": "digi-devolve   "
  }
 ]

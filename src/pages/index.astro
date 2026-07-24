@@ -4,126 +4,136 @@ import { CARTAS, NIVELES, ESPECIALIDADES, TIPOS, slug, catLabel } from '../data/
 
 const base = import.meta.env.BASE_URL;
 const img = (name) => `${base}cartas/${name}`;
-const L = 'en'; // idioma por defecto del render en servidor; el cliente lo cambia
+const L = 'en';
 
 const nDig = CARTAS.filter((c) => c.tipo === 'Digimon').length;
 const nOpt = CARTAS.filter((c) => c.tipo === 'Opción').length;
 const nDgv = CARTAS.filter((c) => c.tipo === 'Digivolución').length;
 
-// Colores/emoji para el modal y el deck en el cliente (sin labels: usa i18n).
 const clientCards = CARTAS.map((c) => ({ ...c, s: slug(c) }));
 const meta = { NIVELES, ESPECIALIDADES, TIPOS, base };
 ---
 <Base
   title="Digimon Digital Card Battle — All 301 cards"
-  description="Complete database of all 301 cards from Digimon: Digital Card Battle (PS1), with search, large card view and a deck builder."
+  description="Complete database of all 301 cards from Digimon: Digital Card Battle (PS1), with search, large card view and a deck builder. AI-upscaled art."
 >
-  <section class="hero">
-    <h1 data-i18n-html="hero.h1">The <span>301 cards</span> of Digital Card Battle</h1>
-    <p data-i18n="hero.p">
+  <!-- Hero -->
+  <section class="py-10 text-center sm:py-14">
+    <h1 class="font-display text-3xl leading-tight sm:text-5xl" data-i18n-html="hero.h1">
+      The <span class="bg-gradient-to-r from-brand to-amber-300 bg-clip-text text-transparent">301 cards</span> of Digital Card Battle
+    </h1>
+    <p class="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-muted-foreground" data-i18n="hero.p">
       Art, stats and effects extracted straight from the PlayStation game's internal database.
       Search, filter, view any card large, and build your 30-card deck.
     </p>
-    <div class="counts">
-      <span><b>{nDig}</b> <span data-cat="tipo" data-key="Digimon">Digimon</span></span>
-      <span><b>{nOpt}</b> <span data-cat="tipo" data-key="Opción">Option</span></span>
-      <span><b>{nDgv}</b> <span data-cat="tipo" data-key="Digivolución">Digivolve</span></span>
+    <div class="mt-6 flex flex-wrap justify-center gap-6 text-sm text-muted-foreground">
+      <span><b class="mr-1 font-display text-xl text-foreground">{nDig}</b> <span data-cat="tipo" data-key="Digimon">Digimon</span></span>
+      <span><b class="mr-1 font-display text-xl text-foreground">{nOpt}</b> <span data-cat="tipo" data-key="Opción">Option</span></span>
+      <span><b class="mr-1 font-display text-xl text-foreground">{nDgv}</b> <span data-cat="tipo" data-key="Digivolución">Digivolve</span></span>
     </div>
   </section>
 
-  <div class="controls">
-    <input id="q" type="search" data-i18n-ph="q.placeholder" placeholder="Search card or attack…" autocomplete="off" />
-    <div class="filter-groups">
-      <div class="fgroup" data-facet="tipo">
-        <button class="chip active" data-val="" data-i18n="chip.all">All</button>
+  <!-- Controls -->
+  <div class="sticky top-14 z-10 -mx-4 border-b border-border/70 bg-background/85 px-4 py-4 backdrop-blur">
+    <input id="q" type="search" class="ui-input mb-3" data-i18n-ph="q.placeholder" placeholder="Search card or attack…" autocomplete="off" />
+    <div class="flex flex-col gap-2">
+      <div class="flex flex-wrap gap-2" data-facet="tipo">
+        <button class="ui-chip active" data-val="" data-i18n="chip.all">All</button>
         {Object.keys(TIPOS).map((t) => (
-          <button class="chip" data-val={t} data-cat="tipo" data-key={t} style={`--c:${TIPOS[t].color}`}>{catLabel(TIPOS[t], L)}</button>
+          <button class="ui-chip" data-val={t} data-cat="tipo" data-key={t}>{catLabel(TIPOS[t], L)}</button>
         ))}
       </div>
-      <div class="fgroup" data-facet="nivel">
+      <div class="flex flex-wrap gap-2" data-facet="nivel">
         {Object.entries(NIVELES).map(([k, v]) => (
-          <button class="chip" data-val={k} data-cat="niv" data-key={k} style={`--c:${v.color}`}>{catLabel(v, L)}</button>
+          <button class="ui-chip" data-val={k} data-cat="niv" data-key={k}>{catLabel(v, L)}</button>
         ))}
       </div>
-      <div class="fgroup" data-facet="especialidad">
+      <div class="flex flex-wrap gap-2" data-facet="especialidad">
         {Object.entries(ESPECIALIDADES).map(([k, v]) => (
-          <button class="chip" data-val={k} data-cat="esp" data-key={k} style={`--c:${v.color}`}>{v.emoji} {catLabel(v, L)}</button>
+          <button class="ui-chip" data-val={k} data-cat="esp" data-key={k}>{v.emoji} {catLabel(v, L)}</button>
         ))}
       </div>
     </div>
-    <p class="result-count" id="result-count">301 of 301 cards</p>
+    <p class="mt-3 text-[13px] text-muted-foreground" id="result-count">301 of 301 cards</p>
   </div>
 
-  <ul class="grid" id="grid">
+  <!-- Grid -->
+  <ul class="mt-5 grid list-none grid-cols-[repeat(auto-fill,minmax(160px,1fr))] gap-3.5 p-0">
     {CARTAS.map((c) => {
       const esp = ESPECIALIDADES[c.especialidad];
       const niv = NIVELES[c.nivel];
       return (
         <li
-          class="card"
+          class="card card-tile"
           data-id={c.id}
-          data-nombre={(c.nombre + ' ' + (c.ataque_o || '') + ' ' + (c.ataque_t || '') + ' ' + (c.ataque_x || '')).toLowerCase()}
+          data-nombre={c.search}
           data-tipo={c.tipo}
           data-nivel={c.nivel || ''}
           data-especialidad={c.especialidad || ''}
           style={`--c:${esp ? esp.color : TIPOS[c.tipo].color}`}
         >
-          <button class="quick" data-open={c.id} title={c.nombre}>
-            <div class="thumb">
-              <img src={img(c.imagen)} alt={c.nombre} width="128" height="128" loading="lazy" />
-              <span class="id">#{slug(c)}</span>
-              {niv && <span class="lvl" style={`--l:${niv.color}`}>{c.nivel}</span>}
+          <button class="quick block w-full cursor-pointer text-left" data-open={c.id} title={c.nombre}>
+            <div class="card-art">
+              <img src={img(c.imagen)} alt={c.nombre} width="256" height="256" loading="lazy" class="w-full max-w-[150px]" />
+              <span class="absolute left-2.5 top-2 font-display text-[11px] text-muted-foreground">#{slug(c)}</span>
+              {niv && <span class="badge-solid absolute right-2.5 top-2 h-5 w-5 justify-center !px-0 !text-[11px]" style={`background:${niv.color}`}>{c.nivel}</span>}
             </div>
-            <div class="meta">
-              <h3>{c.nombre}</h3>
-              <div class="tags">
-                {esp && <span class="tag" data-cat="esp" data-key={c.especialidad}>{esp.emoji} {catLabel(esp, L)}</span>}
-                <span class="tag type" data-cat="tipo" data-key={c.tipo}>{catLabel(TIPOS[c.tipo], L)}</span>
+            <div class="p-3">
+              <h3 class="mb-2 truncate text-sm font-semibold">{c.nombre}</h3>
+              <div class="flex flex-wrap gap-1.5">
+                {esp && <span class="ui-badge" data-cat="esp" data-key={c.especialidad}>{esp.emoji} {catLabel(esp, L)}</span>}
+                <span class="ui-badge" data-cat="tipo" data-key={c.tipo} style={`color:color-mix(in srgb, ${TIPOS[c.tipo].color} 85%, white)`}>{catLabel(TIPOS[c.tipo], L)}</span>
               </div>
               {c.tipo === 'Digimon' && (
-                <div class="stats">
-                  <span>HP {c.hp}</span>
-                  <span>DP {c.dp}</span>
+                <div class="mt-2 flex gap-3 font-display text-[11px] text-muted-foreground">
+                  <span>HP {c.hp}</span><span>DP {c.dp}</span>
                 </div>
               )}
             </div>
           </button>
-          <button class="add-deck" data-add={c.id} title="+ deck">＋</button>
+          <button class="add-deck absolute bottom-2.5 right-2.5 grid h-7 w-7 place-items-center rounded-md border bg-background/85 text-lg leading-none text-brand transition-colors hover:bg-brand hover:text-black" data-add={c.id} title="+ deck">＋</button>
         </li>
       );
     })}
   </ul>
 
-  <p class="empty" id="empty" data-i18n="empty" hidden>No cards match those filters.</p>
+  <p class="py-16 text-center text-muted-foreground" id="empty" data-i18n="empty" hidden>No cards match those filters.</p>
 
-  <!-- Modal de vista ampliada -->
-  <div class="modal-backdrop" id="modal" hidden>
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-name">
-      <button class="modal-close" id="m-close" aria-label="Close">✕</button>
-      <button class="modal-nav prev" id="m-prev" aria-label="Previous">‹</button>
-      <button class="modal-nav next" id="m-next" aria-label="Next">›</button>
-      <div class="modal-body" id="m-body"><!-- render dinámico --></div>
+  <!-- Modal (shadcn dialog) -->
+  <div class="modal-backdrop fixed inset-0 z-50 grid place-items-center bg-black/80 p-5 backdrop-blur-sm animate-fade-in" id="modal" hidden>
+    <div class="ui-card relative max-h-[92vh] w-[min(880px,96vw)] overflow-auto animate-zoom-in" role="dialog" aria-modal="true" aria-labelledby="m-name">
+      <div class="sticky top-0 z-10 flex items-center justify-between border-b border-border/70 bg-popover/95 px-3 py-2 backdrop-blur">
+        <div class="flex gap-1">
+          <button id="m-prev" class="ui-btn-ghost h-8 w-8 p-0 text-xl" aria-label="Previous">‹</button>
+          <button id="m-next" class="ui-btn-ghost h-8 w-8 p-0 text-xl" aria-label="Next">›</button>
+        </div>
+        <button id="m-close" class="ui-btn-ghost h-8 w-8 p-0" aria-label="Close">✕</button>
+      </div>
+      <div id="m-body"></div>
     </div>
   </div>
 
-  <!-- Deck builder -->
-  <button class="deck-fab" id="deck-fab" aria-label="Deck">
-    🃏 <span data-i18n="deck.fab">Deck</span> <b id="deck-count">0</b>
+  <!-- Deck FAB -->
+  <button class="deck-fab ui-card fixed bottom-5 right-5 z-40 flex items-center gap-2 !rounded-full px-4 py-3 text-sm font-semibold shadow-lg transition-colors" id="deck-fab" aria-label="Deck">
+    🃏 <span data-i18n="deck.fab">Deck</span> <b id="deck-count" class="rounded-full bg-brand px-2 py-px font-display text-[13px] text-black">0</b>
   </button>
 
-  <aside class="deck-drawer" id="deck-drawer" hidden>
-    <header>
-      <h2><span data-i18n="deck.title">Your deck</span> <b><span id="deck-total">0</span>/30</b></h2>
-      <button id="deck-hide" aria-label="Close">✕</button>
+  <!-- Deck drawer (shadcn sheet) -->
+  <aside class="deck-drawer fixed right-0 top-0 z-40 h-screen w-[min(380px,92vw)] overflow-auto border-l border-border/70 bg-popover p-5 shadow-2xl" id="deck-drawer" hidden>
+    <header class="mb-3.5 flex items-center justify-between">
+      <h2 class="font-display text-lg"><span data-i18n="deck.title">Your deck</span> <b class="text-brand"><span id="deck-total">0</span>/30</b></h2>
+      <button id="deck-hide" class="ui-btn-ghost h-8 w-8 p-0" aria-label="Close">✕</button>
     </header>
-    <div class="deck-bar"><div id="deck-fill"></div></div>
-    <p class="deck-hint" data-i18n="deck.hint">A Digital Card Battle deck is 30 cards. Tap ＋ on any card.</p>
-    <div class="deck-dist" id="deck-dist"></div>
-    <ul class="deck-list" id="deck-list"></ul>
-    <div class="deck-actions">
-      <button id="deck-copy" data-i18n="deck.copy">Copy list</button>
-      <button id="deck-share" data-i18n="deck.share">Share link</button>
-      <button id="deck-clear" class="danger" data-i18n="deck.clear">Clear</button>
+    <div class="mb-2.5 h-2 overflow-hidden rounded-full bg-secondary">
+      <div id="deck-fill" class="h-full w-0 rounded-full bg-gradient-to-r from-brand to-amber-300 transition-all"></div>
+    </div>
+    <p class="mb-3 text-[12.5px] leading-relaxed text-muted-foreground" data-i18n="deck.hint">A Digital Card Battle deck is 30 cards. Tap ＋ on any card.</p>
+    <div class="mb-3.5 flex flex-wrap gap-1.5" id="deck-dist"></div>
+    <ul class="mb-4 flex list-none flex-col gap-1.5 p-0" id="deck-list"></ul>
+    <div class="flex flex-wrap gap-2">
+      <button id="deck-copy" class="ui-btn-secondary flex-1 text-[13px]" data-i18n="deck.copy">Copy list</button>
+      <button id="deck-share" class="ui-btn-secondary flex-1 text-[13px]" data-i18n="deck.share">Share link</button>
+      <button id="deck-clear" class="ui-btn-outline flex-1 text-[13px] hover:!border-destructive hover:!text-destructive" data-i18n="deck.clear">Clear</button>
     </div>
   </aside>
 
@@ -142,23 +152,22 @@ const meta = { NIVELES, ESPECIALIDADES, TIPOS, base };
   const colorOf = (c) => (META.ESPECIALIDADES[c.especialidad]?.color) || META.TIPOS[c.tipo].color;
 
   /* ---------- Filtros + búsqueda ---------- */
-  const grid = document.getElementById('grid');
-  const cards = [...grid.querySelectorAll('.card')];
+  const cards = [...document.querySelectorAll('.card')];
   const q = document.getElementById('q');
   const resultCount = document.getElementById('result-count');
   const empty = document.getElementById('empty');
   const facets = { tipo: '', nivel: '', especialidad: '' };
   let visibleIds = CARDS.map((c) => c.id);
 
-  document.querySelectorAll('.fgroup').forEach((group) => {
+  document.querySelectorAll('[data-facet]').forEach((group) => {
     const facet = group.dataset.facet;
     group.addEventListener('click', (e) => {
-      const btn = e.target.closest('.chip');
+      const btn = e.target.closest('.ui-chip');
       if (!btn) return;
-      const val = btn.dataset.val;
+      const val = btn.dataset.val || '';
       facets[facet] = facets[facet] === val ? '' : val;
-      group.querySelectorAll('.chip').forEach((c) =>
-        c.classList.toggle('active', c.dataset.val === facets[facet] || (c.dataset.val === '' && facets[facet] === ''))
+      group.querySelectorAll('.ui-chip').forEach((c) =>
+        c.classList.toggle('active', (c.dataset.val || '') === facets[facet] || ((c.dataset.val || '') === '' && facets[facet] === ''))
       );
       apply();
     });
@@ -182,7 +191,7 @@ const meta = { NIVELES, ESPECIALIDADES, TIPOS, base };
     empty.hidden = count > 0;
   }
 
-  /* ---------- Modal de vista ampliada ---------- */
+  /* ---------- Modal ---------- */
   const modal = document.getElementById('modal');
   const mBody = document.getElementById('m-body');
   let modalId = null;
@@ -191,38 +200,42 @@ const meta = { NIVELES, ESPECIALIDADES, TIPOS, base };
     const accent = colorOf(c);
     const nivColor = META.NIVELES[c.nivel]?.color;
     const badges = [
-      `<span class="badge type" style="--c:${accent}">${catText('tipo', c.tipo)}</span>`,
-      META.ESPECIALIDADES[c.especialidad] ? `<span class="badge">${catText('esp', c.especialidad)}</span>` : '',
-      nivColor ? `<span class="badge lvl" style="--l:${nivColor}">${catText('niv', c.nivel)}</span>` : '',
+      `<span class="badge-solid" style="background:${accent}">${catText('tipo', c.tipo)}</span>`,
+      META.ESPECIALIDADES[c.especialidad] ? `<span class="ui-badge">${catText('esp', c.especialidad)}</span>` : '',
+      nivColor ? `<span class="badge-solid" style="background:${nivColor}">${catText('niv', c.nivel)}</span>` : '',
     ].join('');
     const attacks = [
-      { icon: '○', name: c.ataque_o, power: c.poder_o, cls: 'circle' },
-      { icon: '△', name: c.ataque_t, power: c.poder_t, cls: 'triangle' },
-      { icon: '✗', name: c.ataque_x, power: c.poder_x, cls: 'cross' },
+      { icon: '○', name: c.ataque_o, power: c.poder_o, bg: '#4dd0ff' },
+      { icon: '△', name: c.ataque_t, power: c.poder_t, bg: '#ffcf4a' },
+      { icon: '✗', name: c.ataque_x, power: c.poder_x, bg: '#ff6b6b' },
     ].filter((a) => a.name);
     const stats = c.tipo === 'Digimon'
-      ? `<div class="statblock">
-           <div class="stat"><span>${t('stat.hp')}</span><b style="color:${accent}">${c.hp}</b></div>
-           <div class="stat"><span>${t('stat.dp')}</span><b style="color:${accent}">${c.dp}</b></div>
-           <div class="stat"><span>${t('stat.pp')}</span><b style="color:${accent}">${c.pp}</b></div>
+      ? `<div class="mb-5 grid grid-cols-3 gap-2.5">
+           <div class="stat-tile"><span class="block text-[10.5px] uppercase tracking-wide text-muted-foreground">${t('stat.hp')}</span><b class="font-display text-2xl" style="color:${accent}">${c.hp}</b></div>
+           <div class="stat-tile"><span class="block text-[10.5px] uppercase tracking-wide text-muted-foreground">${t('stat.dp')}</span><b class="font-display text-2xl" style="color:${accent}">${c.dp}</b></div>
+           <div class="stat-tile"><span class="block text-[10.5px] uppercase tracking-wide text-muted-foreground">${t('stat.pp')}</span><b class="font-display text-2xl" style="color:${accent}">${c.pp}</b></div>
          </div>` : '';
-    const atkHTML = attacks.length ? `<section class="attacks"><h4>${t('modal.attacks')}</h4>${attacks.map((a) =>
-      `<div class="attack ${a.cls}"><span class="ic">${a.icon}</span><span class="an">${a.name}</span><span class="ap">${a.power > 0 ? a.power : t('attack.effect')}</span></div>`
-    ).join('')}</section>` : '';
-    const effHTML = c.efecto ? `<section class="effect"><h4>${c.tipo === 'Digimon' ? t('effect.support') : t('effect.plain')}</h4><p style="border-left-color:${accent}">${c.efecto}</p></section>` : '';
+    const atkHTML = attacks.length ? `<section class="mb-5"><h4 class="mb-2.5 text-[13px] font-medium uppercase tracking-wider text-muted-foreground">${t('modal.attacks')}</h4><div class="flex flex-col gap-2">${attacks.map((a) =>
+      `<div class="attack-row"><span class="attack-ic" style="background:${a.bg}">${a.icon}</span><span class="text-sm font-semibold">${a.name}</span><span class="font-display text-[15px]">${a.power > 0 ? a.power : t('attack.effect')}</span></div>`
+    ).join('')}</div></section>` : '';
+    const effHTML = c.efecto ? `<section><h4 class="mb-2.5 text-[13px] font-medium uppercase tracking-wider text-muted-foreground">${c.tipo === 'Digimon' ? t('effect.support') : t('effect.plain')}</h4><p class="rounded-md border bg-secondary/30 p-4 text-[14.5px] leading-relaxed" style="border-left:3px solid ${accent}">${c.efecto}</p></section>` : '';
     const inDeck = deck[c.id] || 0;
     return `
-      <div class="m-art" style="--c:${accent}">
-        <img src="${imgUrl(c.imagen)}" alt="${c.nombre}" width="256" height="256" />
-        <span class="cardno">${t('modal.card')}${c.s}</span>
-      </div>
-      <div class="m-info">
-        <div class="badges">${badges}</div>
-        <h3 id="m-name">${c.nombre}</h3>
-        ${stats}${atkHTML}${effHTML}
-        <div class="m-cta">
-          <button class="deck-add-lg" data-add="${c.id}">${t('modal.addDeck')}${inDeck ? ` (${inDeck})` : ''}</button>
-          <a class="page-link" href="${base}carta/${c.s}">${t('modal.fullPage')}</a>
+      <div class="grid gap-6 p-5 sm:grid-cols-[280px_1fr] sm:gap-7 sm:p-6">
+        <div class="text-center" style="--c:${accent}">
+          <div class="rounded-xl border p-5" style="background:radial-gradient(circle at 50% 35%, color-mix(in srgb, ${accent} 32%, transparent), transparent 70%), hsl(240 10% 5%); box-shadow: 0 0 0 1px color-mix(in srgb, ${accent} 40%, transparent)">
+            <img src="${imgUrl(c.imagen)}" alt="${c.nombre}" width="256" height="256" class="mx-auto w-full max-w-[256px] drop-shadow-xl" />
+          </div>
+          <span class="mt-3 block font-display text-xs tracking-[2px] text-muted-foreground">${t('modal.card')}${c.s}</span>
+        </div>
+        <div>
+          <div class="flex flex-wrap gap-2">${badges}</div>
+          <h3 id="m-name" class="mb-4 mt-3 font-display text-2xl sm:text-3xl">${c.nombre}</h3>
+          ${stats}${atkHTML}${effHTML}
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <button class="ui-btn-brand" data-add="${c.id}">${t('modal.addDeck')}${inDeck ? ` (${inDeck})` : ''}</button>
+            <a class="text-[13px] text-muted-foreground hover:text-brand" href="${base}carta/${c.s}">${t('modal.fullPage')}</a>
+          </div>
         </div>
       </div>`;
   }
@@ -235,11 +248,7 @@ const meta = { NIVELES, ESPECIALIDADES, TIPOS, base };
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
   }
-  function closeModal() {
-    modal.hidden = true;
-    modalId = null;
-    document.body.style.overflow = '';
-  }
+  function closeModal() { modal.hidden = true; modalId = null; document.body.style.overflow = ''; }
   function step(dir) {
     if (modalId == null) return;
     const list = visibleIds.length ? visibleIds : CARDS.map((c) => c.id);
@@ -248,11 +257,9 @@ const meta = { NIVELES, ESPECIALIDADES, TIPOS, base };
     openModal(list[(i + dir + list.length) % list.length]);
   }
 
-  grid.addEventListener('click', (e) => {
-    const open = e.target.closest('[data-open]');
-    if (open) { openModal(Number(open.dataset.open)); return; }
-    const add = e.target.closest('[data-add]');
-    if (add) { addToDeck(Number(add.dataset.add)); flash(add); }
+  document.querySelectorAll('.card').forEach((card) => {
+    card.querySelector('[data-open]')?.addEventListener('click', () => openModal(Number(card.dataset.id)));
+    card.querySelector('[data-add]')?.addEventListener('click', (e) => { e.stopPropagation(); addToDeck(Number(card.dataset.id)); flash(e.currentTarget); });
   });
   document.getElementById('m-close').addEventListener('click', closeModal);
   document.getElementById('m-prev').addEventListener('click', () => step(-1));
@@ -313,7 +320,6 @@ const meta = { NIVELES, ESPECIALIDADES, TIPOS, base };
     deck[id]--; if (deck[id] <= 0) delete deck[id];
     saveDeck(); renderDeck();
   }
-
   function distLabel(key) {
     if (META.ESPECIALIDADES[key]) return catText('esp', key);
     if (META.TIPOS[key]) return catText('tipo', key);
@@ -335,22 +341,22 @@ const meta = { NIVELES, ESPECIALIDADES, TIPOS, base };
     }
     distEl.innerHTML = Object.entries(dist).map(([k, n]) => {
       const color = META.ESPECIALIDADES[k]?.color || META.TIPOS[k]?.color || '#889';
-      return `<span class="pill" style="--c:${color}">${distLabel(k)} ${n}</span>`;
+      return `<span class="pill" style="color:color-mix(in srgb, ${color} 85%, white); border-color:color-mix(in srgb, ${color} 45%, hsl(var(--border)))">${distLabel(k)} ${n}</span>`;
     }).join('');
 
     const ids = Object.keys(deck).map(Number).sort((a, b) => a - b);
     listEl.innerHTML = ids.map((id) => {
       const c = byId.get(id);
-      return `<li style="--c:${colorOf(c)}">
-        <img src="${imgUrl(c.imagen)}" alt="${c.nombre}" width="40" height="40" />
-        <span class="dn" data-open="${id}" role="button">${c.nombre}</span>
-        <span class="qty">
-          <button data-dec="${id}" aria-label="-">−</button>
-          <b>${deck[id]}</b>
-          <button data-inc="${id}" aria-label="+">+</button>
+      return `<li class="deck-item" style="--c:${colorOf(c)}">
+        <img src="${imgUrl(c.imagen)}" alt="${c.nombre}" width="40" height="40" class="rounded" />
+        <span class="cursor-pointer truncate text-[13px] hover:text-brand" data-open="${id}" role="button">${c.nombre}</span>
+        <span class="flex items-center gap-2">
+          <button class="ui-btn-outline h-6 w-6 p-0" data-dec="${id}" aria-label="-">−</button>
+          <b class="min-w-[14px] text-center font-display">${deck[id]}</b>
+          <button class="ui-btn-outline h-6 w-6 p-0" data-inc="${id}" aria-label="+">+</button>
         </span>
       </li>`;
-    }).join('') || `<li class="deck-empty">${t('deck.empty')}</li>`;
+    }).join('') || `<li class="py-5 text-center text-[13px] text-muted-foreground">${t('deck.empty')}</li>`;
   }
 
   listEl.addEventListener('click', (e) => {
@@ -382,16 +388,15 @@ const meta = { NIVELES, ESPECIALIDADES, TIPOS, base };
 
   /* ---------- idioma ---------- */
   document.addEventListener('langchange', () => {
-    apply();               // refresca el contador de resultados
-    renderDeck();          // refresca etiquetas del deck
-    if (modalId != null) openModal(modalId); // re-render del modal abierto
+    apply(); renderDeck();
+    if (modalId != null) openModal(modalId);
   });
 
   /* ---------- utilidades ---------- */
   let toastTimer;
   function pulse(msg) {
     let el = document.getElementById('toast');
-    if (!el) { el = document.createElement('div'); el.id = 'toast'; document.body.appendChild(el); }
+    if (!el) { el = document.createElement('div'); el.id = 'toast'; el.className = 'ui-card px-4 py-2.5 text-[13.5px]'; document.body.appendChild(el); }
     el.textContent = msg; el.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => el.classList.remove('show'), 1600);
@@ -401,113 +406,3 @@ const meta = { NIVELES, ESPECIALIDADES, TIPOS, base };
   apply();
   renderDeck();
 </script>
-
-<style>
-  .hero { padding: 40px 0 24px; text-align: center; }
-  .hero h1 { font-family: 'Orbitron', sans-serif; font-size: clamp(28px, 5vw, 46px); line-height: 1.1; margin: 0 0 14px; }
-  .hero h1 span { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .hero p { max-width: 640px; margin: 0 auto; color: var(--muted); font-size: 15px; line-height: 1.6; }
-  .counts { display: flex; gap: 22px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
-  .counts span { color: var(--muted); font-size: 14px; }
-  .counts b { color: var(--text); font-family: 'Orbitron', sans-serif; font-size: 20px; margin-right: 4px; }
-
-  .controls { position: sticky; top: 62px; z-index: 10; background: rgba(10, 14, 26, 0.9); backdrop-filter: blur(8px); padding: 16px 0 12px; margin-bottom: 20px; border-bottom: 1px solid var(--line); }
-  #q { width: 100%; padding: 12px 16px; font-size: 15px; font-family: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; color: var(--text); margin-bottom: 12px; }
-  #q:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(77,208,255,.15); }
-  .filter-groups { display: flex; flex-direction: column; gap: 8px; }
-  .fgroup { display: flex; gap: 8px; flex-wrap: wrap; }
-  .chip { font-family: inherit; font-size: 13px; cursor: pointer; background: var(--panel); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; transition: all .15s; }
-  .chip:hover { color: var(--text); border-color: var(--c, var(--accent)); }
-  .chip.active { color: #0a0e1a; font-weight: 700; background: var(--c, var(--accent)); border-color: var(--c, var(--accent)); }
-  .result-count { margin: 12px 0 0; color: var(--muted); font-size: 13px; }
-
-  .grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
-  .card { position: relative; background: linear-gradient(180deg, var(--panel), var(--bg-soft)); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; transition: transform .15s, border-color .15s, box-shadow .15s; }
-  .card:hover { transform: translateY(-4px); border-color: var(--c); box-shadow: 0 10px 30px rgba(0,0,0,.45), 0 0 0 1px var(--c); }
-  .quick { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 0; cursor: pointer; color: inherit; font: inherit; }
-  .thumb { position: relative; aspect-ratio: 1; padding: 14px; display: grid; place-items: center; background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--c) 22%, transparent), transparent 70%), #0b1120; border-bottom: 1px solid var(--line); }
-  .thumb img { width: 100%; height: auto; max-width: 128px; }
-  .thumb .id { position: absolute; top: 8px; left: 10px; font-size: 11px; color: var(--muted); font-family: 'Orbitron', sans-serif; }
-  .thumb .lvl { position: absolute; top: 8px; right: 10px; width: 22px; height: 22px; display: grid; place-items: center; font-size: 12px; font-weight: 700; border-radius: 6px; color: #0a0e1a; background: var(--l); }
-  .meta { padding: 10px 12px 14px; }
-  .meta h3 { margin: 0 0 8px; font-size: 14px; font-weight: 600; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .tags { display: flex; gap: 6px; flex-wrap: wrap; }
-  .tag { font-size: 10.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 2px 7px; }
-  .tag.type { color: color-mix(in srgb, var(--c) 80%, white); }
-  .stats { display: flex; gap: 12px; margin-top: 8px; font-size: 11.5px; color: var(--muted); }
-  .stats span { font-family: 'Orbitron', sans-serif; }
-  .add-deck { position: absolute; bottom: 10px; right: 10px; width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line); background: rgba(10,14,26,.85); color: var(--accent); font-size: 18px; line-height: 1; cursor: pointer; transition: all .15s; }
-  .add-deck:hover { background: var(--accent); color: #0a0e1a; border-color: var(--accent); }
-  .add-deck.flash { transform: scale(1.35); background: var(--accent-2); color: #0a0e1a; }
-  .empty { text-align: center; color: var(--muted); padding: 60px 0; font-size: 15px; }
-
-  /* Modal */
-  .modal-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(4,7,15,.82); backdrop-filter: blur(6px); display: grid; place-items: center; padding: 20px; }
-  .modal-backdrop[hidden] { display: none; }
-  .modal { position: relative; width: min(860px, 96vw); max-height: 92vh; overflow: auto; background: linear-gradient(180deg, #141b30, #0c1120); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
-  .modal-body { display: grid; grid-template-columns: 300px 1fr; gap: 28px; padding: 28px; }
-  @media (max-width: 680px) { .modal-body { grid-template-columns: 1fr; gap: 18px; padding: 20px; } }
-  .modal-close { position: absolute; top: 12px; right: 14px; z-index: 2; width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font-size: 15px; cursor: pointer; }
-  .modal-close:hover { border-color: var(--accent); color: var(--accent); }
-  .modal-nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 40px; height: 56px; border-radius: 12px; border: 1px solid var(--line); background: rgba(18,24,41,.9); color: var(--text); font-size: 28px; line-height: 1; cursor: pointer; }
-  .modal-nav:hover { border-color: var(--accent); color: var(--accent); }
-  .modal-nav.prev { left: 10px; } .modal-nav.next { right: 10px; }
-  @media (max-width: 680px) { .modal-nav { top: auto; bottom: 14px; transform: none; height: 40px; } }
-  .m-art { text-align: center; border-radius: 16px; padding: 22px; background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--c) 32%, transparent), transparent 70%), linear-gradient(180deg, #10162a, #0a0e1a); border: 1px solid var(--line); box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 40%, transparent); align-self: start; }
-  .m-art img { width: 100%; max-width: 256px; height: auto; filter: drop-shadow(0 8px 20px rgba(0,0,0,.6)); }
-  .m-art .cardno { display: block; margin-top: 12px; font-family: 'Orbitron', sans-serif; font-size: 12px; letter-spacing: 2px; color: var(--muted); }
-  .m-info h3 { font-family: 'Orbitron', sans-serif; font-size: clamp(22px, 4vw, 32px); margin: 6px 0 16px; }
-  .badges { display: flex; gap: 8px; flex-wrap: wrap; }
-  .badge { font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; }
-  .badge.type { color: #0a0e1a; background: var(--c); font-weight: 700; border-color: var(--c); }
-  .badge.lvl { color: #0a0e1a; background: var(--l); font-weight: 700; border-color: var(--l); }
-  .statblock { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
-  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px; text-align: center; }
-  .stat span { display: block; font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
-  .stat b { font-family: 'Orbitron', sans-serif; font-size: 22px; }
-  .m-info h4 { font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); margin: 0 0 10px; }
-  .attacks { margin-bottom: 20px; }
-  .attack { display: grid; grid-template-columns: 36px 1fr auto; align-items: center; gap: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin-bottom: 8px; }
-  .attack .ic { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 8px; font-size: 15px; font-weight: 700; color: #0a0e1a; }
-  .attack.circle .ic { background: #4dd0ff; } .attack.triangle .ic { background: #ffcf4a; } .attack.cross .ic { background: #ff6b6b; }
-  .attack .an { font-size: 14px; font-weight: 600; } .attack .ap { font-family: 'Orbitron', sans-serif; font-size: 15px; }
-  .effect p { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--c); border-radius: 10px; padding: 14px 16px; margin: 0; line-height: 1.6; font-size: 14.5px; }
-  .m-cta { display: flex; gap: 12px; align-items: center; margin-top: 22px; flex-wrap: wrap; }
-  .deck-add-lg { font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; color: #0a0e1a; background: var(--accent); border: 0; border-radius: 10px; padding: 10px 18px; }
-  .deck-add-lg:hover { filter: brightness(1.1); }
-  .page-link { font-size: 13px; color: var(--muted); }
-  .page-link:hover { color: var(--accent); }
-
-  /* Deck FAB + drawer */
-  .deck-fab { position: fixed; bottom: 22px; right: 22px; z-index: 40; display: flex; align-items: center; gap: 8px; font-family: inherit; font-size: 15px; font-weight: 600; color: var(--text); background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px; padding: 12px 18px; cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,.5); transition: all .15s; }
-  .deck-fab:hover { border-color: var(--accent); }
-  .deck-fab.has { border-color: var(--accent); box-shadow: 0 10px 30px rgba(77,208,255,.25); }
-  .deck-fab b { font-family: 'Orbitron', sans-serif; background: var(--accent); color: #0a0e1a; border-radius: 999px; padding: 1px 9px; font-size: 13px; }
-  .deck-drawer { position: fixed; top: 0; right: 0; z-index: 45; width: min(380px, 92vw); height: 100vh; overflow: auto; background: linear-gradient(180deg, #131a2e, #0b0f1d); border-left: 1px solid var(--line); box-shadow: -20px 0 60px rgba(0,0,0,.5); padding: 20px; }
-  .deck-drawer header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-  .deck-drawer h2 { font-family: 'Orbitron', sans-serif; font-size: 18px; margin: 0; }
-  .deck-drawer h2 b { color: var(--accent); }
-  .deck-drawer header button { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--text); cursor: pointer; }
-  .deck-bar { height: 8px; border-radius: 999px; background: var(--panel); overflow: hidden; margin-bottom: 10px; }
-  #deck-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .2s; }
-  .deck-hint { color: var(--muted); font-size: 12.5px; line-height: 1.5; margin: 0 0 12px; }
-  .deck-dist { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
-  .pill { font-size: 11px; color: color-mix(in srgb, var(--c) 85%, white); border: 1px solid color-mix(in srgb, var(--c) 45%, var(--line)); border-radius: 999px; padding: 3px 9px; }
-  .deck-list { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-  .deck-list li { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 10px; background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--c); border-radius: 10px; padding: 6px 10px; }
-  .deck-list img { border-radius: 6px; background: #0b1120; }
-  .deck-list .dn { font-size: 13px; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .deck-list .dn:hover { color: var(--accent); }
-  .deck-list .deck-empty { display: block; color: var(--muted); font-size: 13px; text-align: center; padding: 20px; border-left: 1px solid var(--line); }
-  .qty { display: flex; align-items: center; gap: 8px; }
-  .qty button { width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg-soft); color: var(--text); cursor: pointer; font-size: 14px; line-height: 1; }
-  .qty button:hover { border-color: var(--accent); color: var(--accent); }
-  .qty b { font-family: 'Orbitron', sans-serif; min-width: 14px; text-align: center; }
-  .deck-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-  .deck-actions button { flex: 1; min-width: 92px; font-family: inherit; font-size: 13px; cursor: pointer; color: var(--text); background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
-  .deck-actions button:hover { border-color: var(--accent); }
-  .deck-actions .danger:hover { border-color: #ff6b6b; color: #ff6b6b; }
-
-  :global(#toast) { position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%) translateY(10px); z-index: 60; background: #0a0e1a; border: 1px solid var(--accent); color: var(--text); font-size: 13.5px; padding: 10px 18px; border-radius: 10px; opacity: 0; pointer-events: none; transition: all .2s; }
-  :global(#toast.show) { opacity: 1; transform: translateX(-50%) translateY(0); }
-</style>
