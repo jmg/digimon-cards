@@ -69,16 +69,27 @@
            ring-offset-background transition-colors;
   }
 
-  /* toggle chip (shadcn toggle/badge hybrid) */
-  .ui-chip {
-    @apply inline-flex items-center gap-1 rounded-full border bg-secondary/40 px-3 py-1
-           text-[13px] text-muted-foreground transition-colors cursor-pointer
-           hover:text-foreground;
+  /* segmented control (shadcn ToggleGroup / Tabs look) */
+  .seg { @apply inline-flex items-center gap-1 rounded-lg border bg-secondary/30 p-1; }
+  .seg button {
+    @apply cursor-pointer rounded-md px-3 py-1 text-[13px] text-muted-foreground
+           transition-colors hover:text-foreground;
   }
-  .ui-chip.active {
-    @apply border-transparent font-semibold text-primary-foreground;
-    background: hsl(var(--brand));
+  .seg button.active { @apply bg-background text-foreground shadow-sm; }
+  .seg.emoji button { @apply px-2 text-base leading-none; }
+  .seg.emoji button.active { box-shadow: inset 0 0 0 1.5px var(--c, hsl(var(--brand))); }
+  .filter-label {
+    @apply mr-1.5 text-[11px] font-medium uppercase tracking-wide text-muted-foreground;
   }
+
+  /* deck switcher tabs */
+  .deck-tab {
+    @apply flex shrink-0 cursor-pointer items-center gap-1.5 rounded-md border
+           bg-secondary/30 px-2.5 py-1.5 text-[13px] text-muted-foreground
+           transition-colors hover:text-foreground;
+  }
+  .deck-tab.active { @apply text-foreground; border-color: hsl(var(--brand) / .5); background: hsl(var(--brand) / .12); }
+  .deck-tab .tab-count { @apply rounded-full bg-secondary px-1.5 text-[11px] font-display; }
 
   /* game-specific primitives, shared by Astro templates and the modal/deck JS */
   .card-tile {

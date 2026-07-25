@@ -48,6 +48,10 @@ export function applyI18n(lang) {
     const k = el.dataset.i18nPh;
     if (dict[k] != null) el.setAttribute('placeholder', dict[k]);
   });
+  document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+    const k = el.dataset.i18nTitle;
+    if (dict[k] != null) el.setAttribute('title', dict[k]);
+  });
   document.querySelectorAll('[data-cat][data-key]').forEach((el) => {
     el.textContent = catText(el.dataset.cat, el.dataset.key, lang);
   });
