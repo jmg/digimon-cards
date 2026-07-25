@@ -90,6 +90,25 @@
   }
   .deck-tab.active { @apply text-foreground; border-color: hsl(var(--brand) / .5); background: hsl(var(--brand) / .12); }
   .deck-tab .tab-count { @apply rounded-full bg-secondary px-1.5 text-[11px] font-display; }
+  .deck-tab .tab-count.full { @apply text-black; background: #4ade80; }
+
+  /* in-deck quantity badge on card tiles */
+  .deck-qty {
+    @apply absolute bottom-2.5 left-2.5 z-10 rounded-md px-1.5 py-0.5 font-display
+           text-[11px] font-bold text-black shadow;
+    background: hsl(var(--brand));
+  }
+  /* deck list group header */
+  .deck-group {
+    @apply mb-1 mt-2 flex items-center gap-2 text-[10.5px] font-semibold uppercase
+           tracking-wider text-muted-foreground first:mt-0;
+  }
+  .deck-group::after { content: ''; @apply h-px flex-1 bg-border; }
+  .deck-stat {
+    @apply rounded-md border bg-secondary/30 py-1.5 text-center;
+  }
+  .deck-stat b { @apply block font-display text-base leading-none; }
+  .deck-stat span { @apply text-[10px] uppercase tracking-wide text-muted-foreground; }
 
   /* game-specific primitives, shared by Astro templates and the modal/deck JS */
   .card-tile {

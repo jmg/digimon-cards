@@ -101,6 +101,7 @@ const meta = { NIVELES, ESPECIALIDADES, TIPOS, base };
               )}
             </div>
           </button>
+          <span class="deck-qty" data-qty-for={c.id} hidden></span>
           <button class="add-deck absolute bottom-2.5 right-2.5 grid h-7 w-7 place-items-center rounded-md border bg-background/85 text-lg leading-none text-brand transition-colors hover:bg-brand hover:text-black" data-add={c.id} title="+ deck">＋</button>
         </li>
       );
@@ -129,6 +130,7 @@ const meta = { NIVELES, ESPECIALIDADES, TIPOS, base };
   </button>
 
   <!-- Deck drawer (multi-deck) -->
+  <div class="deck-scrim fixed inset-0 z-[39] bg-black/60 sm:hidden" id="deck-scrim" hidden></div>
   <aside class="deck-drawer fixed right-0 top-0 z-40 flex h-screen w-[min(400px,94vw)] flex-col overflow-hidden border-l border-border/70 bg-popover shadow-2xl" id="deck-drawer" hidden>
     <header class="flex items-center justify-between border-b border-border/70 px-5 py-4">
       <h2 class="font-display text-lg" data-i18n="deck.decks">Decks</h2>
@@ -138,6 +140,7 @@ const meta = { NIVELES, ESPECIALIDADES, TIPOS, base };
     <!-- deck switcher -->
     <div class="flex items-center gap-2 border-b border-border/70 px-4 py-2.5">
       <div class="flex flex-1 gap-2 overflow-x-auto" id="deck-tabs"></div>
+      <button id="deck-dup" class="ui-btn-outline h-8 w-8 shrink-0 p-0" data-i18n-title="deck.duplicate" title="Duplicate">⧉</button>
       <button id="deck-new" class="ui-btn-outline h-8 shrink-0 px-2.5 text-[13px]" title="New deck">＋ <span data-i18n="deck.new">New</span></button>
     </div>
 
@@ -151,10 +154,11 @@ const meta = { NIVELES, ESPECIALIDADES, TIPOS, base };
         <div id="deck-fill" class="h-full w-0 rounded-full bg-gradient-to-r from-brand to-amber-300 transition-all"></div>
       </div>
       <div class="mb-3 flex justify-between text-xs text-muted-foreground">
-        <span><b class="font-display text-foreground" id="deck-total">0</b>/30</span>
+        <span id="deck-count-label"><b class="font-display text-foreground" id="deck-total">0</b>/30</span>
         <span id="deck-uniq"></span>
       </div>
 
+      <div class="mb-3 grid grid-cols-3 gap-2" id="deck-types"></div>
       <div class="mb-3.5 flex flex-wrap gap-1.5" id="deck-dist"></div>
       <ul class="flex list-none flex-col gap-1.5 p-0" id="deck-list"></ul>
     </div>
@@ -324,11 +328,27 @@ const meta = { NIVELES, ESPECIALIDADES, TIPOS, base };
   const DECK_TARGET = 30;
 
   const drawer = document.getElementById('deck-drawer');
+  const scrim = document.getElementById('deck-scrim');
   const fab = document.getElementById('deck-fab');
   const tabsEl = document.getElementById('deck-tabs');
   const listEl = document.getElementById('deck-list');
   const distEl = document.getElementById('deck-dist');
+  const typesEl = document.getElementById('deck-types');
   const nameInput = document.getElementById('deck-name');
+  const TYPE_ORDER = { 'Digimon': 0, 'Opción': 1, 'Digivolución': 2 };
+
+  // badges de cantidad en las tarjetas de la grilla
+  const qtyBadges = new Map();
+  document.querySelectorAll('[data-qty-for]').forEach((el) => qtyBadges.set(Number(el.dataset.qtyFor), el));
+  const badgedIds = new Set();
+  function updateTileBadges(d) {
+    badgedIds.forEach((id) => { const el = qtyBadges.get(id); if (el) el.hidden = true; });
+    badgedIds.clear();
+    for (const [id, n] of Object.entries(d.cards)) {
+      const el = qtyBadges.get(Number(id));
+      if (el) { el.textContent = '×' + n; el.hidden = false; badgedIds.add(Number(id)); }
+    }
+  }
 
   const mkId = () => 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const mkDeck = (name, cards) => ({ id: mkId(), name, cards: cards || {} });
@@ -387,6 +407,12 @@ const meta = { NIVELES, ESPECIALIDADES, TIPOS, base };
     store.decks.push(d); store.activeId = d.id;
     saveStore(); renderDeck(); nameInput.focus(); nameInput.select();
   }
+  function duplicateDeck() {
+    const src = activeDeck();
+    const d = mkDeck(`${src.name} ${t('deck.copySuffix')}`.slice(0, 28), { ...src.cards });
+    store.decks.push(d); store.activeId = d.id;
+    saveStore(); renderDeck();
+  }
   function selectDeck(id) { store.activeId = id; saveStore(); renderDeck(); }
   function deleteDeck() {
     const d = activeDeck();
@@ -405,40 +431,62 @@ const meta = { NIVELES, ESPECIALIDADES, TIPOS, base };
   }
 
   function renderTabs() {
-    tabsEl.innerHTML = store.decks.map((d) =>
-      `<button class="deck-tab${d.id === store.activeId ? ' active' : ''}" data-deck="${d.id}">
+    tabsEl.innerHTML = store.decks.map((d) => {
+      const tot = deckTotal(d);
+      return `<button class="deck-tab${d.id === store.activeId ? ' active' : ''}" data-deck="${d.id}">
         <span class="max-w-[120px] truncate">${d.name || '—'}</span>
-        <span class="tab-count">${deckTotal(d)}</span>
-      </button>`
-    ).join('');
+        <span class="tab-count${tot >= DECK_TARGET ? ' full' : ''}">${tot}</span>
+      </button>`;
+    }).join('');
   }
 
   function renderDeck() {
     const d = activeDeck();
     const total = deckTotal(d);
+    const full = total >= DECK_TARGET;
     renderTabs();
+    updateTileBadges(d);
     if (document.activeElement !== nameInput) nameInput.value = d.name;
     document.getElementById('deck-count').textContent = total;
-    document.getElementById('deck-total').textContent = total;
-    document.getElementById('deck-fill').style.width = `${Math.min(100, (total / DECK_TARGET) * 100)}%`;
+    const fill = document.getElementById('deck-fill');
+    fill.style.width = `${Math.min(100, (total / DECK_TARGET) * 100)}%`;
+    fill.style.background = full ? '#4ade80' : '';
+    const label = document.getElementById('deck-count-label');
+    label.innerHTML = full
+      ? `<b class="font-display text-green-400">✓ ${t('deck.ready')}</b>`
+      : `<b class="font-display text-foreground">${total}</b>/30`;
     document.getElementById('deck-uniq').textContent = Object.keys(d.cards).length ? `${Object.keys(d.cards).length} ${t('deck.unique')}` : '';
     fab.classList.toggle('has', total > 0);
 
+    // breakdown por tipo
+    const typeCounts = { 'Digimon': 0, 'Opción': 0, 'Digivolución': 0 };
     const dist = {};
     for (const [id, n] of Object.entries(d.cards)) {
       const c = byId.get(Number(id));
+      typeCounts[c.tipo] = (typeCounts[c.tipo] || 0) + n;
       const key = c.especialidad || c.tipo;
       dist[key] = (dist[key] || 0) + n;
     }
+    typesEl.innerHTML = Object.keys(TYPE_ORDER).map((tp) =>
+      `<div class="deck-stat"><b style="color:${META.TIPOS[tp].color}">${typeCounts[tp] || 0}</b><span>${catText('tipo', tp)}</span></div>`
+    ).join('');
+
     distEl.innerHTML = Object.entries(dist).map(([k, n]) => {
       const color = META.ESPECIALIDADES[k]?.color || META.TIPOS[k]?.color || '#889';
       return `<span class="pill" style="color:color-mix(in srgb, ${color} 85%, white); border-color:color-mix(in srgb, ${color} 45%, hsl(var(--border)))">${distLabel(k)} ${n}</span>`;
     }).join('');
 
-    const ids = Object.keys(d.cards).map(Number).sort((a, b) => a - b);
+    // lista agrupada por tipo
+    const ids = Object.keys(d.cards).map(Number).sort((a, b) => {
+      const ca = byId.get(a), cb = byId.get(b);
+      return (TYPE_ORDER[ca.tipo] - TYPE_ORDER[cb.tipo]) || (a - b);
+    });
+    let lastType = null;
     listEl.innerHTML = ids.map((id) => {
       const c = byId.get(id);
-      return `<li class="deck-item" style="--c:${colorOf(c)}">
+      let head = '';
+      if (c.tipo !== lastType) { lastType = c.tipo; head = `<li class="deck-group">${catText('tipo', c.tipo)}</li>`; }
+      return `${head}<li class="deck-item" style="--c:${colorOf(c)}">
         <img src="${imgUrl(c.imagen)}" alt="${c.nombre}" width="40" height="40" class="rounded" />
         <span class="cursor-pointer truncate text-[13px] hover:text-brand" data-open="${id}" role="button">${c.nombre}</span>
         <span class="flex items-center gap-2">
@@ -463,11 +511,14 @@ const meta = { NIVELES, ESPECIALIDADES, TIPOS, base };
     else if (open) openModal(Number(open.dataset.open));
   });
   document.getElementById('deck-new').addEventListener('click', newDeck);
+  document.getElementById('deck-dup').addEventListener('click', duplicateDeck);
   document.getElementById('deck-delete').addEventListener('click', deleteDeck);
 
-  function openDrawer() { drawer.hidden = false; }
-  fab.addEventListener('click', () => { drawer.hidden = !drawer.hidden; });
-  document.getElementById('deck-hide').addEventListener('click', () => { drawer.hidden = true; });
+  function openDrawer() { drawer.hidden = false; scrim.hidden = false; }
+  function closeDrawer() { drawer.hidden = true; scrim.hidden = true; }
+  fab.addEventListener('click', () => { drawer.hidden ? openDrawer() : closeDrawer(); });
+  document.getElementById('deck-hide').addEventListener('click', closeDrawer);
+  scrim.addEventListener('click', closeDrawer);
 
   document.getElementById('deck-clear').addEventListener('click', () => {
     if (deckTotal() && confirm(t('deck.confirmClear'))) { activeDeck().cards = {}; saveStore(); renderDeck(); }
