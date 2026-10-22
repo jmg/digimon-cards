@@ -1,12 +1,12 @@
 # Build the static Astro site, then serve it with a tiny zero-dep Node server.
-FROM node:22-alpine AS build
+FROM node:22.23.4-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json* ./
 RUN npm ci || npm install
 COPY . .
 RUN npm run build
 
-FROM node:22-alpine AS run
+FROM node:22.23.4-alpine AS run
 WORKDIR /app
 ENV NODE_ENV=production
 COPY --from=build /app/dist ./dist
