@@ -1,12 +1,46 @@
-// Tiny zero-dependency static server for the built Astro site (./dist).
-// deploycloud injects $PORT and health-checks it; we bind 0.0.0.0:$PORT and
-// serve "/" as index.html (a 200, so the default health path passes).
+// Tiny static server for the built Astro site (./dist), whose only dependency
+// is the (optional) Jentry SDK. deploycloud injects $PORT and health-checks
+// it; we bind 0.0.0.0:$PORT and serve "/" as index.html (a 200, so the
+// default health path passes).
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { join, normalize, extname } from 'node:path';
 
 const ROOT = new URL('./dist/', import.meta.url).pathname;
 const PORT = Number(process.env.PORT) || 3000;
+
+// Errors → Jentry, to the project DeployCloud links to the app: every deploy
+// injects SENTRY_DSN, SENTRY_ENVIRONMENT and SENTRY_RELEASE. Without
+// SENTRY_DSN (locally) or without the SDK the server starts as before. The SDK
+// also takes uncaught exceptions: it sends them and waits for them to go out
+// (up to 2 s) before the process exits.
+let jentry = null;
+if (process.env.SENTRY_DSN) {
+  try {
+    jentry = await import('@jentry/sdk');
+    jentry.init({
+      dsn: process.env.SENTRY_DSN,
+      environment: process.env.SENTRY_ENVIRONMENT || 'production',
+      release: process.env.SENTRY_RELEASE || undefined,
+    });
+  } catch (err) {
+    jentry = null;
+    console.warn(`digimon-cards: no error reporting to Jentry (${err.message})`);
+  }
+}
+
+// An error the server caught: it goes to the log and to Jentry, with the
+// request that caused it.
+function report(err, req) {
+  console.error(`digimon-cards: ${req.method} ${req.url} failed:`, err);
+  if (!jentry) return;
+  try {
+    jentry.setContext('request', { method: req.method, url: req.url });
+    jentry.captureException(err);
+  } finally {
+    jentry.setContext('request', null);
+  }
+}
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -68,6 +102,14 @@ const server = createServer(async (req, res) => {
     });
     res.end(body);
   } catch (err) {
+    // A broken %-escape in the URL is the client's mistake, not ours: a 400,
+    // not a report (scanners send plenty of them).
+    if (err instanceof URIError) {
+      res.writeHead(400, { 'content-type': 'text/plain' });
+      return res.end('400 Bad Request');
+    }
+    report(err, req);
+    if (res.headersSent) return res.destroy();
     res.writeHead(500, { 'content-type': 'text/plain' });
     res.end('500 Internal Server Error');
   }
